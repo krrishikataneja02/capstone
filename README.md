@@ -5,7 +5,8 @@ A digital twin of the UPES Bidholi campus ("Energy Acres", Dehradun). It combine
 - **The 3D twin** (`web/`, `serve.mjs`): a geo-accurate 3D model of the campus built from OpenStreetMap, Overture
   building footprints and real terrain. Real satellite imagery is draped on the ground and rooftops (streamed live
   from Esri World Imagery, with attribution), and the walls use granite and strip-stone textures made from our own
-  campus photos. It has search, walking directions, live sun and weather, and blocks labelled and
+  campus photos. Block 6 is a detailed model rebuilt in Blender from a calibrated photo (`web/models/block6.glb`,
+  placed by `web/js/models.js`). It has search, walking directions, live sun and weather, and blocks labelled and
   styled from campus photos. It also contains the **role-based dashboard** (`web/dashboard.html`).
 - **The backend** (`backend/`): a FastAPI service for live campus state, energy and occupancy telemetry, Random Forest
   forecasts, anomaly detection (Isolation Forest + z-score), what-if simulation and Hungarian-algorithm classroom

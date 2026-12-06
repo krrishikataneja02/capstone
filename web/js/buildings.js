@@ -122,6 +122,8 @@ vec3 heatRamp(float t) {
 varying float vBid; varying float vH; varying float vU; varying float vTop; varying float vStyle; varying float vWall;
 float fh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
+// blocks replaced by a detailed model (models.js): keep them for picking, don't draw them
+if (texture2D(uHeat, vec2((vBid + 0.5) / uHeatN, 0.5)).a > 0.5) discard;
 float st = floor(vStyle + 0.5);
 float clad = mod(st, 8.0);
 float win = mod(floor(st / 8.0), 8.0);
@@ -432,7 +434,7 @@ export function buildBuildings(buildings, terrain, ground0) {
   Object.assign(uniforms, { uHeat: { value: heatTex }, uHeatN: { value: heatN }, uStaff: { value: 0 } });
   /** byRef: Map(footprint id or editor key -> {heat: 0..1, alert: bool}); null switches the staff view off. */
   const setHeat = (byRef) => {
-    heatData.fill(0);
+    for (let i = 0; i < heatN; i++) heatData[i * 4] = heatData[i * 4 + 1] = heatData[i * 4 + 2] = 0;  // alpha = hidden flag, kept
     if (byRef) {
       list.forEach((b, i) => {
         const h = byRef.get(b.id) || (b.editKey && byRef.get(b.editKey));
@@ -445,11 +447,31 @@ export function buildBuildings(buildings, terrain, ground0) {
     heatTex.needsUpdate = true;
     uniforms.uStaff.value = byRef ? 1 : 0;
   };
+  /** Footprint ids drawn by a detailed model instead (they stay pickable). Also hides their photo decals. */
+  const setHidden = (ids) => {
+    list.forEach((b, i) => { heatData[i * 4 + 3] = ids.has(b.id) ? 255 : 0; });
+    heatTex.needsUpdate = true;
+    for (const d of decals) d.visible = !ids.has(d.name.slice('decal-'.length));
+  };
   const mat = facadeMaterial(uniforms);
+  // shadow pass: hidden (model-replaced) blocks cast no shadow either
+  const depthMat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  depthMat.onBeforeCompile = (s) => {
+    s.uniforms.uHeat = uniforms.uHeat;
+    s.uniforms.uHeatN = uniforms.uHeatN;
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aBid; varying float vBid;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBid = aBid;');
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform sampler2D uHeat; uniform float uHeatN; varying float vBid;')
+      .replace('void main() {', 'void main() {\n  if (texture2D(uHeat, vec2((vBid + 0.5) / uHeatN, 0.5)).a > 0.5) discard;');
+  };
+  depthMat.customProgramCacheKey = () => 'upes-facade-depth-v1';
   const group = new THREE.Group();
   const mk = (parts, name) => {
     if (!parts.length) return null;
     const mesh = new THREE.Mesh(mergeGeometries(parts), mat);
+    mesh.customDepthMaterial = depthMat;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.name = name;
@@ -464,7 +486,7 @@ export function buildBuildings(buildings, terrain, ground0) {
     const bid = hit.object.geometry.attributes.aBid.getX(hit.face.a);
     return list[Math.round(bid)] || null;
   };
-  return { group, campus, context, list, uniforms, pick, setHeat };
+  return { group, campus, context, list, uniforms, pick, setHeat, setHidden };
 }
 
 /** Top-centre of a building in scene space (for labels and camera framing). */

@@ -1,0 +1,13 @@
+{
+  "_about": "Detailed models that replace a block's extruded box in the 3D twin. Coordinates inside the .glb are campus metres (x = east, y = up, z = -north); `base` is the footprint (fallback ground height); `ground_local` is the point in the model's own frame (`frame` node: x along the photographed face, z out from it) whose terrain height the model stands on; `hides` are the footprints it replaces (still clickable, just not drawn). Made by blender/scene_block6.py --export.",
+  "models": [
+    {
+      "name": "Block 6 (photo-measured, Blender)",
+      "url": "models/block6.glb",
+      "base": "f268535c-2bc1-4f78-aa72-e691c1e3e178",
+      "frame": "Block6",
+      "ground_local": [5, 1.5],
+      "hides": ["f268535c-2bc1-4f78-aa72-e691c1e3e178", "ae30a22a-d8f5-461a-9626-0c430bdd0b63"]
+    }
+  ]
+}

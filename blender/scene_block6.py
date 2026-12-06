@@ -40,7 +40,78 @@ def args():
     ap.add_argument("--out")
     ap.add_argument("--save")
     ap.add_argument("--time", default=M["photo"]["taken_ist"], help="IST 'YYYY-MM-DD HH:MM:SS' for the sun")
+    ap.add_argument("--export", help="write the block as a .glb for the web twin instead of rendering")
     return ap.parse_args(argv)
+
+
+# ------------------------------------------------------------------ web export
+# Materials the web twin rebuilds itself from the same textures (web/js/models.js), keyed by name; they leave
+# Blender as plain colours. Everything else (murals, pots, glass, foliage) is exported as it is.
+WEB_REBUILT = {
+    "granite": (0.30, 0.27, 0.22), "dark_granite": (0.08, 0.08, 0.085), "strip_stone": (0.55, 0.55, 0.52),
+    "coping": (0.50, 0.50, 0.48), "roof": (0.35, 0.34, 0.32), "rubble": (0.40, 0.38, 0.34), "paving": (0.45, 0.44, 0.42),
+}
+
+
+def _web_image(img, max_px: int, fmt: str):
+    """A downscaled copy of an image, saved next to the renders, so the exporter embeds the small file."""
+    out = E / "web-export" / f"{Path(img.filepath).stem}_{max_px}.{'png' if fmt == 'PNG' else 'jpg'}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    small = img.copy()
+    w, h = small.size
+    if max(w, h) > max_px:
+        k = max_px / max(w, h)
+        small.scale(max(1, round(w * k)), max(1, round(h * k)))
+    small.filepath_raw = str(out)
+    small.file_format = fmt
+    small.save()
+    return bpy.data.images.load(str(out), check_existing=False)
+
+
+def export_web(path: str) -> None:
+    """Block 6 as a .glb in campus coordinates (Blender x = east, y = north, metres; glTF's y-up conversion makes it
+    the twin's scene axes exactly). Shader-only effects are flattened so the exporter can read every material."""
+    for mat in bpy.data.materials:
+        if mat.use_nodes and mat.name.startswith("planter_pot"):
+            # the pot keeps only a small colour map (its 2k normal/roughness maps are 17 MB and invisible at web scale)
+            diff = next((n.image for n in mat.node_tree.nodes if n.bl_idname == "ShaderNodeTexImage"
+                         and n.image and "diff" in n.image.name), None)
+            nt, bsdf = nodes_of(mat)
+            if diff:
+                t = nt.nodes.new("ShaderNodeTexImage")
+                t.image = _web_image(diff, 512, "JPEG")
+                nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+            else:
+                bsdf.inputs["Base Color"].default_value = (0.42, 0.2, 0.12, 1)
+            bsdf.inputs["Roughness"].default_value = 0.85
+    for mat in bpy.data.materials:
+        if not mat.use_nodes:
+            continue
+        nt = mat.node_tree
+        if mat.name in WEB_REBUILT:
+            _, bsdf = nodes_of(mat)
+            bsdf.inputs["Base Color"].default_value = (*WEB_REBUILT[mat.name], 1)
+            bsdf.inputs["Roughness"].default_value = 0.8
+        elif mat.name.startswith("mural_"):
+            tex = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeTexImage")
+            img = _web_image(tex.image, 1024, "PNG")     # keep the .glb small; murals are a few metres wide
+            _, bsdf = nodes_of(mat)
+            t = nt.nodes.new("ShaderNodeTexImage")
+            t.image = img
+            t.extension = "CLIP"
+            nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+            nt.links.new(t.outputs["Alpha"], bsdf.inputs["Alpha"])
+            bsdf.inputs["Roughness"].default_value = 0.6
+        elif any(n.bl_idname == "ShaderNodeAttribute" for n in nt.nodes):   # foliage: its base colour, no tint
+            mix = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeMix")
+            rgb = tuple(mix.inputs[6].default_value)[:3]
+            _, bsdf = nodes_of(mat)
+            bsdf.inputs["Base Color"].default_value = (*rgb, 1)
+            bsdf.inputs["Roughness"].default_value = 0.6
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=True,
+                              export_cameras=False, export_lights=False, export_image_format="AUTO")
+    print("exported", path)
 
 
 # ------------------------------------------------------------------ sun (NOAA)
@@ -818,6 +889,9 @@ def main():
     build_bed(root, mats)
     build_pots(root, mats, rng)
     build_turbine(root, mats)
+    if a.export:                 # the web twin has its own ground, trees and neighbours
+        export_web(a.export)
+        return
     build_tree(root, rng)
     build_context(mats, to_world)
 

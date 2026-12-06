@@ -43,9 +43,13 @@
   - student: their timetable and attendance.
   Energy is limited to the admin and facility roles, and the backend enforces it.
 
-## 5. Photoreal track (30 s): Blender
-- Show `E:\upes-blender\renders\block6_photo_vs_render.jpg`. Say: "Rebuilt from one calibrated phone photo. The
-  camera pose, scale and sun position are all computed, not guessed."
+## 5. Photoreal track (1 min): Blender, inside the twin
+- Type **`Block 6`** in the search bar, close the panel and orbit down to the south face: the murals, the round
+  aircraft mural and the bougainvillea pots. That block is the **Blender model** loaded into the live twin; every
+  other block is still an extruded footprint.
+- Say: "Rebuilt from one calibrated phone photo. The camera pose, scale and sun position are all computed, not
+  guessed. Block by block, every building gets this treatment."
+- Then show `E:\upes-blender\renders\block6_photo_vs_render.jpg` (the photo beside the Cycles render).
 
 ## If something goes wrong
 | Problem | Fix |
@@ -53,4 +57,5 @@
 | Ground is plain green | Wi-Fi is slow or offline. Carry on; everything else works. Reload once you're back online. |
 | "Live now" or staff sign-in fails | The backend window was closed. Double-click `start-demo.cmd` again. |
 | Login says wrong password | Copy it again from `seed-logins.txt`. Every account shares it. |
+| Block 6 is a plain box | The model didn't load (the browser console says why). The rest of the demo is unaffected. |
 | Page is blank | Use Chrome or Edge with hardware acceleration on. |

@@ -13,6 +13,7 @@ import { Landmarks } from './landmarks.js';
 import { LiveFeed } from './live.js';
 import { Staff } from './staff.js';
 import { prepareGround, loadSatellite, SAT_ATTRIB } from './satellite.js';
+import { loadModels } from './models.js';
 
 const loader = document.getElementById('loader');
 const loaderText = document.getElementById('loader-text');
@@ -144,6 +145,7 @@ async function boot() {
     if (prevSel) for (const k of ['uNight', 'uEdit']) ctx.B.uniforms[k].value = prevSel[k].value;
     applySatRoofs();
     ctx.staff?.reapply();   // keep the staff energy colours after an editor rebuild
+    ctx.models?.reapply();  // keep model-replaced blocks hidden
     world.add(ctx.B.group);
     const g = combinedGraph(ctx.geo);
     ctx.graph = new PathGraph(g.nodes, g.edges);
@@ -210,6 +212,11 @@ async function boot() {
   const sph = new THREE.Spherical(isMobile ? 900 : 700, 1.3, az);
   app.camera.position.copy(t0).add(new THREE.Vector3().setFromSpherical(sph));
   app.camera.lookAt(t0);
+  // detailed block models (Block 6 from Blender) replace their boxes; ?models=0 shows the boxes
+  if (new URLSearchParams(location.search).get('models') !== '0') {
+    loaderText.textContent = 'Placing detailed block models…';
+    ctx.models = await loadModels(app.scene, () => ctx.B).catch((e) => { console.warn('models:', e.message); return null; });
+  }
   // wait for the imagery (at most 15 s) so the first view is the real ground
   if (satJob) await Promise.race([satJob, new Promise(r => setTimeout(r, 15000))]);
   app.start();

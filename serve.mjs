@@ -39,7 +39,8 @@ const mime = {
   '.svg':  'image/svg+xml',
   '.ico':  'image/x-icon',
   '.json': 'application/json',
-  '.txt':  'text/plain; charset=utf-8',
+  '.glb':  'model/gltf-binary',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 const isLoopback = (addr) => addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
