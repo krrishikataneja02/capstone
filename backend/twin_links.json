@@ -1,0 +1,19 @@
+{
+  "_about": "Backend building code -> upes-twin footprint id. List ids with: python -m scripts.link_twin --list. Apply with: python -m scripts.link_twin. The seed's six buildings are placeholders; replace them with the real blocks once they are labelled. Only link UPES's own buildings: the named hostels around Bidholi are private, not UPES hostels.",
+  "links": {
+    "B11": "f09750fb-1787-4070-a13a-55b861fb0c7d",
+    "B9": "325514c8-2a18-48eb-bb8f-f6880c35f0f5",
+    "HUB": "22d260b4-a282-45d7-a9eb-654894c4592d",
+    "B1": "d755bafa-07d8-4a53-b138-b04086c4ec61",
+    "B10": "6703a443-b808-4a8b-a260-0487a2d112fe",
+    "B7": "fe46331c-26fc-4d89-ae24-4649eff2095d",
+    "B6": "f268535c-2bc1-4f78-aa72-e691c1e3e178",
+    "B3": "b187aed7-c475-4f78-97e8-3eb62b7ac6b5",
+    "B4": "6e843122-44ed-4cc4-87db-566f69e32f2a",
+    "ENR": "5ffeb24b-de92-4a7d-b020-73996b0514c1",
+    "MDC": "7f145d8d-dd67-4608-a6c8-314d5fe0c9aa",
+    "B2": "d96e9869-f99c-4c1b-8286-ecc95c3ce306",
+    "B5": "2fe732cd-bd69-4311-9d67-5110e4f0902d",
+    "FRISCO": "61b40554-d5c4-48d1-84e2-a99c94766ecb"
+  }
+}

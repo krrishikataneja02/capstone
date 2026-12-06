@@ -1,0 +1,130 @@
+﻿number,zone,footprint_id,map_name,name,type,floors,schools,facilities,aliases,backend_code,notes,evidence,est_floors,area_m2,photos
+000,B2,f09750fb-1787-4070-a13a-55b861fb0c7d,Block 11,Block 11,academic,5,,,,B11,,"From photo labels, footprint match medium: one photo, facing #0 from 21 m; red-brick courtyard block",5,2821,1
+001,B2,325514c8-2a18-48eb-bb8f-f6880c35f0f5,Block 9,Block 9,academic,3,,,,B9,,"From photo labels, footprint match high: back view, side view and lateral entry all face #1 from 0-1 m",3,1698,4
+002,B1,22d260b4-a282-45d7-a9eb-654894c4592d,The Hubble,The Hubble,academic,,,,Energy block,HUB,,"From photo labels, footprint match medium: photo shows a THE HUBBLE sign, facing #2 from 27 m; the map data names #2 'Energy block' - check",3,1416,1
+003,A1,b3749bd9-9f43-4022-87dd-7c5ac8a58825,,,,,,,,,,,3?,1065,0
+004,B1,d755bafa-07d8-4a53-b138-b04086c4ec61,Block 1,Block 1,academic,3,,,,B1,,"From photo labels, footprint match medium: four photos (runway side, side view, lateral entrance, other side) surround #4 and #25",3,955,4
+005,A1,d5760ca7-0506-442b-b2e7-f287bfae98e7,Cafe De Bistro,,,,,,,,,,3?,711,0
+006,A1,9adcbbd6-4b45-40e2-92e4-9231857bd3b3,,,,,,,,,,,3?,672,0
+007,A2,1f5d4e8d-009a-4bd6-a0fd-090554863016,,,,,,,,,,,3?,593,0
+008,A2,a24e34c3-0c6f-4d78-868d-0f2500032f0e,,,,,,,,,,,3?,565,0
+009,B2,6703a443-b808-4a8b-a260-0487a2d112fe,Block 10,Block 10,academic,3,,,,B10,,"From photo labels, footprint match medium: side view faces #9 from 3 m; the second photo is ambiguous between #9 and #0",3,561,2
+010,A1,6a03938e-7416-4ba8-b2c8-417378631f00,,,,,,,,,,,3?,556,0
+011,A1,b78b71fc-01d6-4897-9d68-231f8436a0bd,,,,,,,,,,,3?,555,0
+012,B2,5f773c8e-7379-40ac-9ddb-8c3471e55ead,,,,,,,,,,,3?,540,0
+013,B2,fe46331c-26fc-4d89-ae24-4649eff2095d,Block 7,Block 7,academic,3,,,,B7,,"From photo labels, footprint match medium: entrance photo faces #13 from 6 m; the side view hits #15 first (GPS ~8 m off)",3,524,2
+014,B2,db806520-7e87-4731-b517-383517f21265,,,,,,,,,,,3?,488,0
+015,B1,f268535c-2bc1-4f78-aa72-e691c1e3e178,Block 6,Block 6,academic,3,,,,B6,,"From photo labels, footprint match medium: side view faces #15 from 6 m",3,467,1
+016,B2,49e371b8-f19f-4a0c-bb9c-de8c4ee6bfde,,,,,,,,,,,3?,463,0
+017,B1,b187aed7-c475-4f78-97e8-3eb62b7ac6b5,Block 3,Block 3,academic,3,,,,B3,,"From photo labels, footprint match high: three photos from the east aim at #17; same murals as Blocks 6-7",3,435,5
+018,B1,a7704cdf-b27e-4aa7-8572-bc1e87c50c47,,,,,,,,,,,3?,343,0
+019,B1,51e16c0c-1b17-45ac-be2f-e890f3e0b925,,,,,,,,,,,3?,333,0
+020,B2,aecebfd1-3cc3-4957-ac8d-8a6dbb78dddb,,,,,,,,,,,3?,260,0
+021,B1,6e843122-44ed-4cc4-87db-566f69e32f2a,Block 4,Block 4,academic,3,,,,B4,,Confirmed by the user 2026-12-01,3,250,0
+022,B2,a07cd711-09b1-4ca7-8f6f-3a0ce47aedba,,,,,,,,,,,3?,240,0
+023,B2,50d5e666-353c-47f0-a689-677d50820fe0,,,,,,,,,,,3?,234,0
+024,B2,3a3c8011-1913-4f65-b525-75475aa70029,,,,,,,,,,,3?,228,0
+025,B1,a1212aee-122a-4551-9778-fcf15a390373,,,,,,,,,,,3?,225,0
+026,B1,05413d3d-25fd-4c1b-a43c-e557440793a4,,,,,,,,,,,3?,218,0
+027,B1,5ffeb24b-de92-4a7d-b020-73996b0514c1,Enrollment Office,Enrollment Office,admin,,,,,ENR,,"From photo labels, footprint match medium: single-storey red-roof office; camera faces #27 from 20 m",1,209,1
+028,B1,9b8b3d12-d123-40de-a294-1cf74cb09dba,,,,,,,,,,,3?,182,0
+029,B1,4264d57c-03b5-4fd3-a0cf-48711fe964c6,,,,,,,,,,,3?,175,0
+030,B1,581b0cff-d25b-4a1a-94ee-65c5a1b0f9f6,,,,,,,,,,,3?,174,0
+031,B1,830b05cc-5f38-45b9-9ad9-e6dc7ee19542,,,,,,,,,,,3?,155,0
+032,A2,a25891df-8ac9-456c-a16c-e8ffc4acc219,,,,,,,,,,,3?,145,0
+033,A2,7f145d8d-dd67-4608-a6c8-314d5fe0c9aa,Management Development Centre,Management Development Centre,academic,,,,,MDC,,"From photo labels, footprint match medium: sign visible; camera 14 m from #33 facing NNE",3,140,1
+034,B1,2abb4c12-5e03-4cc3-8e9c-7e09e6f7e54a,,,,,,,,,,,3?,138,0
+035,B1,f6c9944b-3a41-48c6-b24c-cdd97ba6528f,,,,,,,,,,,3?,135,0
+036,A2,8db79569-92a3-420e-af07-b499a304bc0f,,,,,,,,,,,3?,134,0
+037,B2,c160351f-685e-4783-84e2-25cb77a90143,,,,,,,,,,,3?,132,0
+038,A1,5bf5b3bc-8730-4239-a613-6fe2c75b6a47,,,,,,,,,,,3?,131,0
+039,A1,b7dd16b8-3caf-424f-afc3-8cf970b748f4,,,,,,,,,,,3?,123,0
+040,A1,ba52c449-c8fa-464f-a561-40afb7413430,,,,,,,,,,,3?,122,0
+041,B2,32d5f0aa-128a-410f-97f9-4fa64627a48b,,,,,,,,,,,3?,120,0
+042,A2,28f733c6-6748-4aae-95d5-30da0b6fc33d,,,,,,,,,,,3?,113,0
+043,B2,ae215556-b47b-4a3b-9387-9c1c46f4b8b6,,,,,,,,,,,3?,111,0
+044,B2,a747b908-a211-4070-aad5-19d423013606,,,,,,,,,,,3?,111,0
+045,B2,97ab21a5-680a-4535-bb6f-6b48b27ef988,,,,,,,,,,,3?,110,0
+046,A2,6c528b5a-178c-44d4-b122-af133c2ad649,,,,,,,,,,,3?,107,0
+047,B2,8988cd47-0701-4d71-8f73-4ba4da789de9,,,,,,,,,,,3?,106,0
+048,B2,1f9a283c-6e11-4208-8165-6c69e21d711f,,,,,,,,,,,3?,99,0
+049,B2,b3156882-7f38-4a92-9bd2-a102dfc0e118,,,,,,,,,,,3?,97,0
+050,B1,d96e9869-f99c-4c1b-8286-ecc95c3ce306,Block 2,Block 2,academic,3,,,,B2,,Confirmed by the user 2026-12-01,3,95,0
+051,A1,94f23165-1c51-4e76-a410-2e54cd5a168b,,,,,,,,,,,3?,93,0
+052,A2,5fb5b4a1-117a-40bf-9930-2e712ea5ad37,,,,,,,,,,,3?,93,0
+053,B1,7f04574e-1872-4a17-b47f-d27b9f4f37ed,,,,,,,,,,,3?,92,0
+054,B1,08dadcbe-3520-460b-a221-398f1f9f0caa,,,,,,,,,,,3?,92,0
+055,A1,d0cae3b5-9fbb-4113-9f90-2fe113ce97b3,,,,,,,,,,,3?,90,0
+056,B1,e9363f12-83e6-4084-8c44-a58982f58a80,,,,,,,,,,,3?,89,0
+057,B1,3b6d035a-b937-473d-99e4-1c8f7ded5b72,,,,,,,,,,,3?,86,0
+058,B1,2fe732cd-bd69-4311-9d67-5110e4f0902d,Block 5,Block 5,academic,3,,,,B5,,"User 2026-12-01: in front of the food court, beside Block 4 -> #58 (6 m from Block 4, 10 m from the Food Court entrance)",3,85,0
+059,B2,f2889a54-4aa9-4ebc-8407-ed96c66c16aa,,,,,,,,,,,3?,85,0
+060,B2,4dcda662-e410-47ee-a25c-cbf8ef4fcec1,,,,,,,,,,,3?,84,0
+061,B1,8dcac083-d701-420c-b1fa-036f7ba43b2a,,,,,,,,,,,3?,82,0
+062,B1,a82c9761-9036-4045-95f7-cda3330d2a4a,,,,,,,,,,,3?,81,0
+063,B1,941d13d7-35e7-4465-9977-dd93de0460b8,,,,,,,,,,,3?,80,0
+064,A2,9cedd203-6e29-4842-9bef-da80aa971b40,,,,,,,,,,,3?,78,0
+065,B2,d6492f60-1deb-4336-9b42-b82e98380a32,,,,,,,,,,,3?,78,0
+066,B2,50d61fd7-a460-4e11-9e3c-ea5ed87168c6,,,,,,,,,,,3?,78,0
+067,B2,d247650d-fed7-4992-9920-5e98f9d24b1f,,,,,,,,,,,3?,76,0
+068,A2,d6e2d96a-4239-493e-a5fb-9221c8ff50d1,,,,,,,,,,,3?,76,0
+069,B1,2f6528ce-25cc-473f-8be0-7101d9bcd653,,,,,,,,,,,3?,74,0
+070,A2,69cf314d-9db7-4390-abd3-caae084b2c05,,,,,,,,,,,3?,74,0
+071,B1,d443e836-2099-492d-9645-004d97df6274,,,,,,,,,,,3?,72,0
+072,B1,042efc2c-7232-4abd-afd7-e69cb2b144fa,,,,,,,,,,,3?,70,0
+073,A1,2d35e4d5-b0df-4a93-9c1e-565ee871f4c9,,,,,,,,,,,3?,70,0
+074,B2,a9b4c512-1a01-4b00-ad05-c8d7529f1ae0,,,,,,,,,,,3?,67,0
+075,B2,d56bf06b-e1d6-46e7-a7fb-2f4ea041272f,,,,,,,,,,,3?,67,0
+076,A2,977428d6-6d00-4985-a390-dda974ecdf17,,,,,,,,,,,3?,66,0
+077,B1,379540ca-0543-41dc-9303-2aadc49200f0,,,,,,,,,,,3?,65,0
+078,B1,0d9e954e-d985-4bdc-8d7c-e636df60efc8,,,,,,,,,,,3?,60,0
+079,B1,ae30a22a-d8f5-461a-9626-0c430bdd0b63,,,,,,,,,,,3?,60,0
+080,B1,4c52d163-611f-468f-a16e-ea3e8f3e2cdf,,,,,,,,,,,3?,60,0
+081,B1,645feb51-6a8b-495c-b8e8-690f025678af,,,,,,,,,,,3?,59,0
+082,B1,d3712d3b-a87b-49d2-811c-388b0480c071,,,,,,,,,,,3?,59,0
+083,B2,a1bee91c-72f4-4984-acec-507144cf207a,,,,,,,,,,,3?,57,0
+084,B2,6997c8de-ab08-4678-b72a-c43ae9dd0017,,,,,,,,,,,3?,56,0
+085,B1,5bd22ef0-e412-4758-8878-c2678c7dd24a,,,,,,,,,,,3?,55,0
+086,B1,d0cb6d80-c3c2-47d4-bd67-0b3ac957fb93,,,,,,,,,,,3?,55,0
+087,B2,3c29dda1-3c73-4533-9f7b-32d9efa3fe3e,,,,,,,,,,,3?,52,0
+088,B1,d5e9f919-a642-4c23-b3bd-e8ad8f5d2fe6,,,,,,,,,,,3?,51,0
+089,B1,122ed089-f2d5-41c3-aa1b-1ab75d597673,,,,,,,,,,,3?,49,0
+090,B2,eb8b82e3-53ea-4abd-ac28-91eea6e3d307,,,,,,,,,,,3?,45,0
+091,B1,6f2d61c1-3e9c-465e-8676-3f1764339422,,,,,,,,,,,3?,44,0
+092,B1,c0e184e9-fade-4ce0-97b5-d4142678dbfd,,,,,,,,,,,3?,43,0
+093,B1,e611325e-8e04-4ecb-ab7e-c959da942e3a,,,,,,,,,,,3?,42,0
+094,B1,65d8dc51-97e4-408a-9af1-cee25044d985,,,,,,,,,,,3?,41,0
+095,B2,5ffeb541-ac63-47cc-8942-3e43a561d61e,,,,,,,,,,,3?,41,0
+096,B2,89fa749e-8282-425c-91ad-c2bc1ff03c63,,,,,,,,,,,3?,39,0
+097,B1,e3cc7564-acf8-466b-81fc-5b65d1792766,,,,,,,,,,,3?,38,0
+098,B2,69203ca3-c49a-413d-80fd-9e591ee1adea,,,,,,,,,,,3?,38,0
+099,B1,20e685ae-7f5f-4917-b358-0a47630b989c,,,,,,,,,,,3?,38,0
+100,B2,2ed3c6ba-8b13-4a90-aefb-8c0d9c7fcf34,,,,,,,,,,,3?,36,0
+101,B2,0d29dbd3-cecb-43ab-b3b3-5d1a6a5911f1,,,,,,,,,,,3?,35,0
+102,B1,efc385da-8f5d-4d61-ba23-1fa63245930d,,,,,,,,,,,3?,34,0
+103,B2,59ddd11e-26fe-416d-8e78-7d98a945d350,,,,,,,,,,,3?,34,0
+104,B2,ef716fed-6d7e-4103-8ee0-d13f4695c3be,,,,,,,,,,,3?,33,0
+105,B1,96dff8af-df57-488d-89aa-a7039f4cf45b,,,,,,,,,,,3?,33,0
+106,B1,6e896677-06cf-45eb-b9a4-0df556f206a7,,,,,,,,,,,3?,32,0
+107,B1,3c28f653-39b5-412b-a8e2-874466e5a90c,,,,,,,,,,,3?,32,0
+108,B1,a0ca0043-f963-43ea-babb-d026e1823af8,,,,,,,,,,,3?,31,0
+109,A2,b02a0c95-2b02-42ea-ab3d-0a8f2e54cad9,,,,,,,,,,,3?,31,0
+110,B1,aae86a14-6fdb-44af-aa6a-04023a0e33b4,,,,,,,,,,,3?,29,0
+111,B1,fe3d4a33-ef8d-4188-8d0c-097b507979d5,,,,,,,,,,,3?,29,0
+112,B1,d3460f67-3599-420d-9164-07fdf99946b1,,,,,,,,,,,3?,28,0
+113,B2,83f18f8e-79a2-4ecb-a274-7c14d7d4b293,,,,,,,,,,,3?,28,0
+114,B2,b4e01aae-b96f-4cfd-979d-0ab225a78ed0,,,,,,,,,,,3?,28,0
+115,A2,fee83ac9-ed82-4fef-8df0-0503cc76264e,,,,,,,,,,,3?,28,0
+116,B1,61b40554-d5c4-48d1-84e2-a99c94766ecb,Cafe Frisco,Cafe Frisco,food,,,,,FRISCO,,"From photo labels, footprint match medium: photo taken inside footprint #116 (kiosk + seating)",1,27,2
+117,B1,ddc0f88e-6955-4a52-aea7-5c95076eb6aa,,,,,,,,,,,3?,26,0
+118,B2,90da8224-1d25-47ee-8b7d-850280462eab,,,,,,,,,,,3?,24,0
+119,A2,d7c1321c-6866-4223-96fa-3608842d6bec,,,,,,,,,,,3?,24,0
+120,A2,d707c9f0-d33b-40ac-ada5-70683834d701,,,,,,,,,,,3?,23,0
+121,A1,57dd018f-3b97-46fe-9a51-90fe6116d2c5,,,,,,,,,,,3?,22,0
+122,B2,60542c3e-42ea-4564-8e52-93ae9cdb3937,,,,,,,,,,,3?,20,0
+123,B1,e25686dc-f259-406b-89fa-e506c2bc5d5a,,,,,,,,,,,3?,18,0
+124,A1,bbb63e3f-5eb1-40d0-89d8-777ec4e563bd,,,,,,,,,,,3?,17,0
+125,B2,4734c212-78dc-4358-aa43-7d865d53d6d9,,,,,,,,,,,3?,17,0
+126,B2,cccc1f49-2dae-44e1-bf95-a7c189a26746,,,,,,,,,,,3?,16,0
+127,A2,8fdb8c09-5334-4730-9a48-98fcd99d793e,,,,,,,,,,,3?,16,0
+128,B2,a941efba-3fef-44d3-a8d8-e9ac8797c557,,,,,,,,,,,3?,14,0

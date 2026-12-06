@@ -1,0 +1,270 @@
+{
+  "_about": "What the photos tell us beyond names. Applied to web/data/campus.overrides.json by tools/apply_findings.py. Blocks are keyed by blueprint number. A point's position = where its photo(s) were taken, moved ahead_m metres in the direction the camera faced (several photos are averaged). Edit freely and re-run; points made here have ids starting 'photo-' and are replaced on every run.",
+  "looks": {
+    "001": {
+      "style": {
+        "cladding": "slate",
+        "windows": "punched"
+      },
+      "why": "Block 9: grey stone, separate windows, deep balconies"
+    },
+    "017": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched"
+      },
+      "why": "Block 3: speckled granite panels, strip-stone stair tower, murals",
+      "towers_from_photos": [
+        "block 3"
+      ]
+    },
+    "015": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched"
+      },
+      "why": "Block 6: speckled granite panel walls (strip stone only on the towers), murals",
+      "blank_walls_from_photos": [
+        "BLOCK6 SIDE VIEW"
+      ]
+    },
+    "013": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched"
+      },
+      "why": "Block 7: granite panels with a strip-stone stair tower at the entrance",
+      "towers_from_photos": [
+        "BLOCK7 ENTRANCE"
+      ]
+    },
+    "002": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched"
+      },
+      "why": "The Hubble: speckled granite panels, red sign band, 3 floors at the front",
+      "floors": 3
+    },
+    "009": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "ribbon"
+      },
+      "why": "Block 10: concrete frame with tall vertical fins"
+    },
+    "004": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "ribbon"
+      },
+      "why": "Block 1: long grey block with window bands, 3 floors"
+    },
+    "033": {
+      "style": {
+        "cladding": "concrete",
+        "windows": "ribbon"
+      },
+      "why": "Management Development Centre: grey, window bands, 3 floors",
+      "floors": 3
+    },
+    "000": {
+      "style": {
+        "cladding": "brick",
+        "windows": "punched"
+      },
+      "why": "Block 11: red brick upper floors over two floors of grey stone, about 6 floors (courtyard photo)"
+    },
+    "027": {
+      "style": {
+        "cladding": "plaster",
+        "windows": "punched",
+        "roof": "metal-gable"
+      },
+      "floors": 1,
+      "why": "Enrollment Office: single storey, white walls, red sloping roof"
+    },
+    "116": {
+      "style": {
+        "cladding": "plaster",
+        "windows": "none",
+        "roof": "metal-gable"
+      },
+      "floors": 1,
+      "why": "Cafe Frisco: one-storey kiosk under a metal roof"
+    }
+  },
+  "points": [
+    {
+      "name": "Main Gate",
+      "kind": "gate",
+      "place": "main-gate",
+      "ahead_m": 6,
+      "why": "your main gate photo, taken at the west road entrance looking in"
+    },
+    {
+      "name": "Gandhi Chowk",
+      "kind": "landmark",
+      "place": "gandhi-chowk",
+      "ahead_m": 14,
+      "why": "the fountain roundabout"
+    },
+    {
+      "name": "Basketball court",
+      "kind": "sports",
+      "place": "basketball-court",
+      "ahead_m": 0
+    },
+    {
+      "name": "Ground",
+      "kind": "sports",
+      "place": "ground",
+      "ahead_m": 35
+    },
+    {
+      "name": "Food Court",
+      "kind": "food",
+      "photo": "places/food-court/food-court-02--food-court.jpg",
+      "ahead_m": 8,
+      "why": "the FOOD COURT sign entrance"
+    },
+    {
+      "name": "Dominos",
+      "kind": "food",
+      "place": "dominos-counter",
+      "ahead_m": 6
+    },
+    {
+      "name": "Chai Garam",
+      "kind": "food",
+      "place": "chai-garam-opposite-frisco",
+      "ahead_m": 6
+    },
+    {
+      "name": "Fire department",
+      "kind": "other",
+      "place": "fire-department",
+      "ahead_m": 15
+    },
+    {
+      "name": "Old Amphitheatre",
+      "kind": "landmark",
+      "photo": "places/old-amphitheatre/old-amphitheatre-02--old-amphi.jpg",
+      "ahead_m": 12
+    },
+    {
+      "name": "New Amphitheatre",
+      "kind": "landmark",
+      "place": "new-amphitheatre",
+      "ahead_m": 12
+    },
+    {
+      "name": "MIG-23",
+      "kind": "landmark",
+      "model": "mig23",
+      "photo": "IMG_5122.jpg",
+      "ahead_m": 20,
+      "why": "unlabelled IMG_5122 shows the jet beside a block"
+    }
+  ],
+  "materials": {
+    "_about": "Wall colours measured from our own photos by tools/make_textures.py (median of a plain sunlit patch). The values in web/js/style.js COLORS come from these; re-measure after better photos and update COLORS.",
+    "stone_color": {
+      "photo": "blocks/015-block-6/015-block-6-01--block6-side-view.jpg",
+      "box": [
+        0.5,
+        0.18,
+        0.64,
+        0.42
+      ],
+      "why": "Block 6 wall between the murals"
+    },
+    "concrete_color": {
+      "photo": "blocks/001-block-9/001-block-9-01--block-9-back-view.jpg",
+      "box": [
+        0,
+        0,
+        0.27,
+        0.4
+      ],
+      "why": "Block 9 sunlit concrete wall; style.js uses #918d87, halfway between this and stone_color, for granite-panel walls"
+    },
+    "brick_color": {
+      "photo": "blocks/000-block-11/000-block-11-01--block-11.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "why": "Block 11: median of the clearly red (brick) pixels in the whole photo",
+      "mask": "red"
+    }
+  },
+  "remove": {
+    "_about": "Footprints that photos show are not buildings (satellite false detections). Applied as 'deleted' overrides; delete the line to bring one back.",
+    "095": "Block 11 courtyard: photo IMG_5165 shows lawn and a ramp here",
+    "100": "Block 11 courtyard: photo shows lawn and hedges here",
+    "128": "Block 11 courtyard: photo shows lawn and hedges here"
+  },
+  "decals": [
+    {
+      "_about": "Cut-outs from our photos fixed onto the wall the camera faced. box = crop [left, top, right, bottom] as photo fractions; f35 = the photo's 35 mm-equivalent focal length (from its EXIF); bottom_m = height of the cut-out's lower edge above the ground. Width and position along the wall are computed from the photo's GPS + heading. Optional frontal = {top_y, ground_y, wall_left_x}: for straight-on photos, where the wall's top, foot and left end sit in the frame; the cut-out is then scaled from the wall's height instead of GPS. tint_wall = true paints the whole building in the colour around the cut-out (use only when that border is plain wall)."
+    },
+    {
+      "name": "hubble-front",
+      "block": "002",
+      "photo": "blocks/002-the-hubble/002-the-hubble-01--hubble.jpg",
+      "label": "hubble",
+      "f35": 26,
+      "box": [
+        0.3,
+        0.55,
+        0.68,
+        0.78
+      ],
+      "bottom_m": 1.6,
+      "why": "THE HUBBLE sign, entrance canopy and the mural band above it"
+    },
+    {
+      "name": "block6-panels",
+      "block": "015",
+      "photo": "blocks/015-block-6/015-block-6-01--block6-side-view.jpg",
+      "label": "BLOCK6 SIDE VIEW",
+      "f35": 26,
+      "box": [
+        0.26,
+        0.32,
+        0.52,
+        0.84
+      ],
+      "why": "the two tall mural panels",
+      "frontal": {
+        "top_y": 0.03,
+        "ground_y": 0.92,
+        "wall_left_x": 0.1
+      },
+      "tint_wall": true
+    },
+    {
+      "name": "block6-circle",
+      "block": "015",
+      "photo": "blocks/015-block-6/015-block-6-01--block6-side-view.jpg",
+      "label": "BLOCK6 SIDE VIEW",
+      "f35": 26,
+      "box": [
+        0.67,
+        0.42,
+        0.88,
+        0.73
+      ],
+      "why": "the aeroplane circle mural",
+      "frontal": {
+        "top_y": 0.03,
+        "ground_y": 0.92,
+        "wall_left_x": 0.1
+      }
+    }
+  ],
+  "_floors": "Floor counts live in labels.csv (user: Blocks 1-10 are ground + 2 = 3 floors, Block 11 has 5, 2026-12-01). findings.json only sets floors for small non-block buildings."
+}

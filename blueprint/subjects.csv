@@ -1,0 +1,35 @@
+pattern,subject,target,type,confidence,evidence
+connecting between 1 and hubble,Link Block 1 - Hubble,place,,,
+connecting between block ?1 ?and ?4,Link Block 1 - Block 4,place,,,
+connecting between 4 ?n?d? ?5,Link Block 4 - Block 5,place,,,
+bridge btw 2 ?n?d ?3|bw ?2 ?n?d ?3,Bridge Block 2 - Block 3,place,,,
+area btw it tower,Area between IT Tower and Blocks 6-7,place,,,
+chai garam,Chai Garam (opposite Frisco),place,,,
+block ?2(?!\d),Block 2,050,academic,confirmed,"confirmed by the user"
+block ?4(?!\d),Block 4,021,academic,confirmed,"confirmed by the user"
+block ?9\b,Block 9,001,academic,high,"back view, side view and lateral entry all face #1 from 0-1 m"
+block ?10\b,Block 10,009,academic,medium,"side view faces #9 from 3 m; the second photo is ambiguous between #9 and #0"
+block ?11\b,Block 11,000,academic,medium,"one photo, facing #0 from 21 m; red-brick courtyard block"
+block ?3(?!\d),Block 3,017,academic,high,"three photos from the east aim at #17; same murals as Blocks 6-7"
+block ?7\b,Block 7,013,academic,medium,"entrance photo faces #13 from 6 m; the side view hits #15 first (GPS ~8 m off)"
+block ?6\b,Block 6,015,academic,medium,"side view faces #15 from 6 m"
+block ?1(?!\d),Block 1,004,academic,medium,"four photos (runway side, side view, lateral entrance, other side) surround #4 and #25"
+hubble,The Hubble,002,academic,medium,"photo shows a THE HUBBLE sign, facing #2 from 27 m; the map data names #2 'Energy block' - check"
+management dev,Management Development Centre,033,academic,medium,"sign visible; camera 14 m from #33 facing NNE"
+enrol+ment,Enrollment Office,027,admin,medium,"single-storey red-roof office; camera faces #27 from 20 m"
+frisco,Cafe Frisco,116,food,medium,"photo taken inside footprint #116 (kiosk + seating)"
+it tower,IT Tower,place,,low,"taken at the library entrance inside #10 facing east - IT Tower may be the east part of #10"
+libr?a?r?y|libary|libarary,Library,place,,low,"unlabelled IMG_5109 and IMG_5110 show the LIBRARY sign and face #26/#31 - most likely the library; 'libary entry' is near #10 and 'libarary' near #18 - check"
+\bmac\b,MAC,place,,low,"almost the same view as the 'libarary' photo, near #18 - check"
+food court,Food Court,place,,low,"between #21, #72, #28 and #35 - check which footprint"
+dominos,Dominos counter,place,,,
+fire dep,Fire department,place,,,
+main.?gate,Main Gate,place,,,"camera at the west road entrance; use it to place the real gate"
+entrance ?pathway,Entrance pathway,place,,,
+gandhi chowk,Gandhi Chowk,place,,,"the fountain roundabout"
+basketball,Basketball court,place,,,
+ground,Ground,place,,,
+old amphi,Old Amphitheatre,place,,,
+new amphi,New Amphitheatre,place,,,
+sitting area,Sitting area,place,,,
+textur,Building materials,place,,,"facade texture reference for the looks"

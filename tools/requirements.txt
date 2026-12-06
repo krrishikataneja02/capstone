@@ -1,0 +1,5 @@
+requests>=2.31
+shapely>=2.0
+Pillow>=10.2
+matplotlib>=3.8
+overturemaps>=1.0

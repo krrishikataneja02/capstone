@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "buildings": {
+    "f09750fb-1787-4070-a13a-55b861fb0c7d": {
+      "anchor": [
+        146.1,
+        -163.2
+      ],
+      "name": "Block 11",
+      "kind": "academic",
+      "style": {
+        "cladding": "brick",
+        "windows": "punched"
+      },
+      "floors": 5
+    },
+    "325514c8-2a18-48eb-bb8f-f6880c35f0f5": {
+      "anchor": [
+        66.5,
+        -111.1
+      ],
+      "name": "Block 9",
+      "kind": "academic",
+      "style": {
+        "cladding": "slate",
+        "windows": "punched"
+      },
+      "floors": 3
+    },
+    "22d260b4-a282-45d7-a9eb-654894c4592d": {
+      "anchor": [
+        -116.7,
+        -136.3
+      ],
+      "name": "The Hubble",
+      "kind": "academic",
+      "aliases": [
+        "Energy block"
+      ],
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched"
+      },
+      "floors": 3,
+      "decals": [
+        {
+          "tex": "textures/decals/hubble-front.png",
+          "edge": 3,
+          "along": 3.23,
+          "bottom": 1.6,
+          "width": 6.46,
+          "height": 2.94
+        }
+      ]
+    },
+    "d755bafa-07d8-4a53-b138-b04086c4ec61": {
+      "anchor": [
+        -89.0,
+        -85.4
+      ],
+      "name": "Block 1",
+      "kind": "academic",
+      "style": {
+        "cladding": "concrete",
+        "windows": "ribbon"
+      },
+      "floors": 3
+    },
+    "6703a443-b808-4a8b-a260-0487a2d112fe": {
+      "anchor": [
+        112.0,
+        -136.4
+      ],
+      "name": "Block 10",
+      "kind": "academic",
+      "style": {
+        "cladding": "concrete",
+        "windows": "ribbon"
+      },
+      "floors": 3
+    },
+    "fe46331c-26fc-4d89-ae24-4649eff2095d": {
+      "anchor": [
+        7.2,
+        -37.6
+      ],
+      "name": "Block 7",
+      "kind": "academic",
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched",
+        "towers": [
+          2
+        ]
+      },
+      "floors": 3
+    },
+    "f268535c-2bc1-4f78-aa72-e691c1e3e178": {
+      "anchor": [
+        -17.6,
+        -31.3
+      ],
+      "name": "Block 6",
+      "kind": "academic",
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched",
+        "blank": [
+          3
+        ],
+        "tint": "#887e71"
+      },
+      "floors": 3,
+      "decals": [
+        {
+          "tex": "textures/decals/block6-panels.png",
+          "edge": 3,
+          "along": 4.43,
+          "bottom": 0.92,
+          "width": 3.97,
+          "height": 5.96
+        },
+        {
+          "tex": "textures/decals/block6-circle.png",
+          "edge": 3,
+          "along": 10.31,
+          "bottom": 2.18,
+          "width": 3.21,
+          "height": 3.55
+        }
+      ]
+    },
+    "b187aed7-c475-4f78-97e8-3eb62b7ac6b5": {
+      "anchor": [
+        -8.5,
+        -89.1
+      ],
+      "name": "Block 3",
+      "kind": "academic",
+      "style": {
+        "cladding": "concrete",
+        "windows": "punched",
+        "towers": [
+          3
+        ]
+      },
+      "floors": 3
+    },
+    "5ffeb24b-de92-4a7d-b020-73996b0514c1": {
+      "anchor": [
+        -174.4,
+        -72.7
+      ],
+      "name": "Enrollment Office",
+      "kind": "admin",
+      "style": {
+        "cladding": "plaster",
+        "windows": "punched",
+        "roof": "metal-gable"
+      },
+      "floors": 1
+    },
+    "7f145d8d-dd67-4608-a6c8-314d5fe0c9aa": {
+      "anchor": [
+        81.8,
+        137.7
+      ],
+      "name": "Management Development Centre",
+      "kind": "academic",
+      "style": {
+        "cladding": "concrete",
+        "windows": "ribbon"
+      },
+      "floors": 3
+    },
+    "61b40554-d5c4-48d1-84e2-a99c94766ecb": {
+      "anchor": [
+        -15.8,
+        -114.3
+      ],
+      "name": "Cafe Frisco",
+      "kind": "food",
+      "style": {
+        "cladding": "plaster",
+        "windows": "none",
+        "roof": "metal-gable"
+      },
+      "floors": 1
+    },
+    "5ffeb541-ac63-47cc-8942-3e43a561d61e": {
+      "deleted": true,
+      "anchor": [
+        181.2,
+        -150.7
+      ],
+      "note": "Block 11 courtyard: photo IMG_5165 shows lawn and a ramp here"
+    },
+    "2ed3c6ba-8b13-4a90-aefb-8c0d9c7fcf34": {
+      "deleted": true,
+      "anchor": [
+        161.7,
+        -138.8
+      ],
+      "note": "Block 11 courtyard: photo shows lawn and hedges here"
+    },
+    "a941efba-3fef-44d3-a8d8-e9ac8797c557": {
+      "deleted": true,
+      "anchor": [
+        157.3,
+        -142.7
+      ],
+      "note": "Block 11 courtyard: photo shows lawn and hedges here"
+    },
+    "6e843122-44ed-4cc4-87db-566f69e32f2a": {
+      "anchor": [
+        -55.6,
+        -117.8
+      ],
+      "name": "Block 4",
+      "kind": "academic",
+      "floors": 3
+    },
+    "d96e9869-f99c-4c1b-8286-ecc95c3ce306": {
+      "anchor": [
+        -28.4,
+        -88.3
+      ],
+      "name": "Block 2",
+      "kind": "academic",
+      "floors": 3
+    },
+    "2fe732cd-bd69-4311-9d67-5110e4f0902d": {
+      "anchor": [
+        -40.4,
+        -127.5
+      ],
+      "name": "Block 5",
+      "kind": "academic",
+      "floors": 3
+    }
+  },
+  "added": [],
+  "pois": [
+    {
+      "id": "photo-main-gate",
+      "name": "Main Gate",
+      "kind": "gate",
+      "at": [
+        -211.2,
+        -156.9
+      ]
+    },
+    {
+      "id": "photo-gandhi-chowk",
+      "name": "Gandhi Chowk",
+      "kind": "landmark",
+      "at": [
+        34.8,
+        -69.0
+      ]
+    },
+    {
+      "id": "photo-basketball-court",
+      "name": "Basketball court",
+      "kind": "sports",
+      "at": [
+        49.8,
+        93.0
+      ]
+    },
+    {
+      "id": "photo-ground",
+      "name": "Ground",
+      "kind": "sports",
+      "at": [
+        20.6,
+        118.9
+      ]
+    },
+    {
+      "id": "photo-food-court",
+      "name": "Food Court",
+      "kind": "food",
+      "at": [
+        -49.8,
+        -140.0
+      ]
+    },
+    {
+      "id": "photo-dominos",
+      "name": "Dominos",
+      "kind": "food",
+      "at": [
+        -58.9,
+        -142.0
+      ]
+    },
+    {
+      "id": "photo-chai-garam",
+      "name": "Chai Garam",
+      "kind": "food",
+      "at": [
+        -63.0,
+        -91.7
+      ]
+    },
+    {
+      "id": "photo-fire-department",
+      "name": "Fire department",
+      "kind": "other",
+      "at": [
+        65.0,
+        55.1
+      ]
+    },
+    {
+      "id": "photo-old-amphitheatre",
+      "name": "Old Amphitheatre",
+      "kind": "landmark",
+      "at": [
+        -127.6,
+        -54.0
+      ]
+    },
+    {
+      "id": "photo-new-amphitheatre",
+      "name": "New Amphitheatre",
+      "kind": "landmark",
+      "at": [
+        34.8,
+        -91.4
+      ]
+    },
+    {
+      "id": "photo-mig-23",
+      "name": "MIG-23",
+      "kind": "landmark",
+      "at": [
+        50.6,
+        -37.2
+      ],
+      "model": "mig23"
+    }
+  ],
+  "paths": {
+    "nodes": [],
+    "edges": []
+  }
+}

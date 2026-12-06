@@ -1,0 +1,48 @@
+# Virtual Environments
+.venv/
+backend/.venv/
+venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+**/.pytest_cache/
+*.pytest_cache.zip
+backend/.pytest_cache.zip
+
+# Secrets and Local Configuration
+.env
+backend/.env
+!.env.example
+!backend/.env.example
+
+# Local Databases
+*.sqlite3
+*.db
+backend/digital_twin_sqlite_verify.db
+
+# Temporary Archives
+*.zip
+
+# Operating System & IDE Files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# 3D twin (upes-twin): intermediates, screenshots and node modules
+.tmp/
+temporary screenshots/
+node_modules/
+
+# Campus photos stay off GitHub (they show people and are large); only the label sheets are shared
+blueprint/blocks/
+blueprint/inbox/
+blueprint/places/
+blueprint/reference/
+blueprint/maps/
+blueprint/index.html

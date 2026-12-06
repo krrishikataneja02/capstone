@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidholi Twin: dashboard</title>
+<meta name="theme-color" content="#11151a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311151a'/%3E%3Cpath d='M6 23l7-12 4 6 3-4 6 10z' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash">
+
+<section id="login" class="d-login" hidden>
+  <form class="d-login-card" id="login-form">
+    <div class="d-brand"><span class="d-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5 2.5-3.5L21 19z" fill="currentColor"/></svg></span>
+      <div><b>Bidholi Twin</b><span>Campus dashboard · unofficial student project</span></div></div>
+    <h1>Sign in</h1>
+    <p class="d-muted">Administrators, faculty, students and facility managers each see their own dashboard.</p>
+    <label>Email<input name="email" type="email" autocomplete="username" required placeholder="admin@upes.ac.in"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="d-error" role="alert" hidden></p>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="d-faint">Demo accounts (admin@, facilities@, faculty5@, student1@upes.ac.in) share the password in
+      <code>%LOCALAPPDATA%\upes-twin\seed-logins.txt</code>. All data is simulated. Works on this PC only.</p>
+    <a class="d-link" href="./">← Back to the 3D campus</a>
+  </form>
+</section>
+
+<div id="app" class="d-app" hidden>
+  <aside class="d-side">
+    <div class="d-brand"><span class="d-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5 2.5-3.5L21 19z" fill="currentColor"/></svg></span>
+      <div><b>Bidholi Twin</b><span>Dashboard</span></div></div>
+    <nav id="nav" aria-label="Dashboard sections"></nav>
+    <a class="d-side-link" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Open the 3D campus</a>
+  </aside>
+  <div class="d-main">
+    <header class="d-top">
+      <div><h1 id="view-title">Dashboard</h1><p id="view-sub" class="d-muted"></p></div>
+      <div class="d-user"><span class="d-live" id="live" hidden><i></i>Live</span>
+        <span id="who"></span><button class="btn sm" id="signout">Sign out</button></div>
+    </header>
+    <main id="view" class="d-view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module" src="js/dash/app.js"></script>
+</body>
+</html>

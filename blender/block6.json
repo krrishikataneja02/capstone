@@ -1,0 +1,160 @@
+{
+  "_about": "Block 6 measurements for blender/scene_block6.py. Local frame: origin = the south face's west corner (footprint corner P3), x along the south face (east-south-east), y into the building (north-north-west), z up from the wall base, metres. Source of each value in its 'why'. 'inferred' = not seen in any photo yet; replace when photos arrive.",
+  "footprint_id": "f268535c-2bc1-4f78-aa72-e691c1e3e178",
+  "tower_id": "79",
+  "photo": {
+    "file": "IMG_5119.JPG",
+    "label": "BLOCK6 SIDE VIEW",
+    "taken_ist": "2026-12-01 12:40:22",
+    "calib": "block6_side",
+    "rect_preview_w": 1600,
+    "corner_x": 255.0,
+    "base_y": 1190.0,
+    "px_per_m": 100.0,
+    "why": "rectified preview px: wall's west corner, wall base, and scale (1.2 m panel joints; agrees with eye height 1.69 m, the pots, the seated man and the tower's 2.9 m floor spacing)"
+  },
+  "front": {
+    "x": [
+      0,
+      22.8
+    ],
+    "y": [
+      0,
+      2.5
+    ],
+    "top": 8.2,
+    "why": "mural wall: coping top 8.2 m, measured. Depth 2.5 m from the upper mass's panel scale (0.78x). East of x=10 the front is seen only above the dark volume"
+  },
+  "groove": {
+    "x": [
+      4.78,
+      5.05
+    ],
+    "depth": 0.25,
+    "top": 7.95,
+    "why": "dark full-height expansion channel, measured"
+  },
+  "body": {
+    "y": [
+      2.5,
+      20.5
+    ],
+    "top": 11.1,
+    "dip": {
+      "x": [
+        9.6,
+        11.5
+      ],
+      "top": 10.5
+    },
+    "why": "set-back upper mass: top 11.1 m (3 floors + parapet), measured at its 0.78x scale; dip measured; depth to the footprint's north edge"
+  },
+  "coping": {
+    "h": 0.12,
+    "out": 0.03,
+    "why": "light concrete coping on every parapet, seen in the photo"
+  },
+  "panels": {
+    "w": 1.2,
+    "h": 0.97,
+    "x_off": 0.02,
+    "z_off": 0.23,
+    "why": "vertical joints (white sealant) every 1.2 m from the corner, dark horizontal joints every 0.97 m, measured"
+  },
+  "dark_volume": {
+    "x": [
+      10.03,
+      14.5
+    ],
+    "y": [
+      -3.0,
+      2.5
+    ],
+    "top": 6.55,
+    "window_west": {
+      "y": [
+        -1.2,
+        -0.4
+      ],
+      "z": [
+        3.0,
+        5.5
+      ]
+    },
+    "why": "polished dark granite volume projecting toward the camera: its west face is at x=10.03 and its top 6.55 m (edges vanish at the camera's centre point, so it's perpendicular to the wall). East edge and full depth inferred"
+  },
+  "tower": {
+    "top": 12.0,
+    "windows_south": [
+      [
+        3.4,
+        1.9
+      ],
+      [
+        6.3,
+        1.9
+      ],
+      [
+        9.2,
+        1.0
+      ]
+    ],
+    "window_w": 1.15,
+    "why": "strip-stone stair tower #79, 7.4 m behind the corner: top 12 m and window sills/heights measured at its 0.56x scale (4 levels at 2.9 m); windows sit 0.6 m east of the face's centre",
+    "window_shift": 1.0
+  },
+  "bed": {
+    "x": [
+      -0.6,
+      10.0
+    ],
+    "y": [
+      -2.7,
+      -2.35
+    ],
+    "top": 0.55,
+    "why": "low rubble-stone bench wall with a concrete coping (people sit on it), 2.7 m out from the mural wall; the pots stand on the paving behind it (their bases are below the bench top in the photo); behind it a paved bed 0.33 m up, between the bench and the wall, carries the pots (pot tops line up with the photo only at this height)",
+    "bed_top": 0.33
+  },
+  "pots": [
+    {
+      "x": 0.21,
+      "y": -1.3,
+      "colour": "crimson",
+      "h": 1.45,
+      "spread": 2.8
+    },
+    {
+      "x": 3.96,
+      "y": -1.3,
+      "colour": "magenta",
+      "h": 1.3,
+      "spread": 1.9
+    },
+    {
+      "x": 8.54,
+      "y": -1.3,
+      "colour": "crimson",
+      "h": 1.55,
+      "spread": 2.3
+    }
+  ],
+  "pot_size": {
+    "h": 0.6,
+    "d": 0.62
+  },
+  "turbine": {
+    "x": 5.5,
+    "y": 6.0,
+    "pole": 3.0,
+    "rotor_d": 1.0,
+    "why": "small dark wind turbine on the roof; depth inferred"
+  },
+  "tree": {
+    "x": -8.0,
+    "y": 9.5,
+    "h": 12.0,
+    "why": "tall tree behind and west of the tower, seen at the photo's left edge"
+  },
+  "murals": "positions come from E:/upes-blender/textures/murals.json (cut_murals.py)"
+}

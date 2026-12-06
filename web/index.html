@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bidholi Twin — UPES campus in 3D</title>
+<meta name="description" content="An unofficial, geo-accurate 3D twin of the UPES Bidholi campus, Dehradun. Find any block, room, food court or hostel and walk there.">
+<meta name="theme-color" content="#11151a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311151a'/%3E%3Cpath d='M6 23l7-12 4 6 3-4 6 10z' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage" aria-label="3D view of the campus"></div>
+
+<header class="brand" aria-label="Bidholi Twin">
+  <div class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 32 32"><path d="M4 24l8-13 4.5 6.5L20 13l8 11z" fill="currentColor"/></svg>
+  </div>
+  <div class="brand-text">
+    <strong>Bidholi Twin</strong>
+    <span>UPES · Energy Acres · unofficial</span>
+  </div>
+</header>
+
+<div class="search" role="search">
+  <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <input id="q" type="search" placeholder="Search a block, room, food court…  try “B11 305”" autocomplete="off" spellcheck="false" aria-label="Search the campus" aria-controls="results" aria-expanded="false">
+  <kbd class="search-kbd" aria-hidden="true">/</kbd>
+  <ul id="results" class="results" role="listbox" hidden></ul>
+</div>
+
+<aside id="panel" class="panel" aria-live="polite" hidden>
+  <button class="panel-close" id="panel-close" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="panel-grip" aria-hidden="true"></div>
+  <div id="panel-body"></div>
+</aside>
+
+<div class="hud-left">
+  <div class="chip live" id="live-chip">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="wx-text">Loading weather…</span>
+  </div>
+  <div class="chip time" id="time-chip">
+    <label for="time-slider" id="time-label">Live</label>
+    <input id="time-slider" type="range" min="0" max="1439" step="5" aria-label="Preview time of day">
+    <button id="time-live" class="ghost" hidden>Live</button>
+  </div>
+  <button class="chip staff-chip" id="staff-chip" type="button" aria-label="Staff sign-in"></button>
+</div>
+
+<dialog id="staff-dialog" class="staff-dialog" aria-labelledby="sd-title">
+  <form method="dialog">
+    <h2 id="sd-title">Staff sign-in</h2>
+    <p class="sd-sub">Energy use, forecasts and alerts for each block, from the campus backend. Works on this PC only.</p>
+    <label>Email<input name="email" type="email" autocomplete="username" required placeholder="facilities@upes.ac.in"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="sd-error" role="alert" hidden></p>
+    <div class="sd-actions">
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" type="submit" value="go">Sign in</button>
+    </div>
+    <p class="sd-note">Demo accounts: the password is in <code>%LOCALAPPDATA%\upes-twin\seed-logins.txt</code>. All data is simulated.</p>
+  </form>
+</dialog>
+
+<nav class="hud-right" aria-label="View">
+  <button class="mode" data-mode="orbit" aria-pressed="true" title="Orbit (O)">
+    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg><span>Orbit</span>
+  </button>
+  <button class="mode" data-mode="top" aria-pressed="false" title="Top view (T)">
+    <svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12h15M12 4.5v15" stroke="currentColor" stroke-width="1.4"/></svg><span>Top</span>
+  </button>
+  <button class="mode" data-mode="walk" aria-pressed="false" title="Walk (W)">
+    <svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="M10 21l2.2-6.5L15 17v4M8 11l3-3.2 3 .7 2.5 3.5M12.2 14.5l1-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Walk</span>
+  </button>
+  <button class="mode edit-btn" data-mode="edit" aria-pressed="false" title="Edit layout (E)" hidden>
+    <svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Edit</span>
+  </button>
+</nav>
+
+<div id="walk-hint" class="walk-hint" hidden></div>
+<div id="joystick" class="joystick" hidden><div class="knob"></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<footer class="attrib" id="attrib">
+  Unofficial student project, not affiliated with UPES · © OpenStreetMap contributors · Overture Maps · AWS Terrain Tiles
+</footer>
+
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-ridge" aria-hidden="true">
+      <svg viewBox="0 0 120 40"><path d="M0 40 L18 22 L30 30 L52 8 L70 26 L84 16 L120 40 Z" fill="currentColor"/></svg>
+    </div>
+    <p id="loader-text">Building the campus…</p>
+  </div>
+</div>
+
+<script>
+// Plain (non-module) script so it still runs when the app's modules can't load at all,
+// and the loader says what's wrong instead of spinning forever.
+(function () {
+  var loader = document.getElementById('loader'), text = document.getElementById('loader-text');
+  function fail(html) {
+    if (!loader || loader.classList.contains('error') || document.body.dataset.ready) return;
+    loader.classList.add('error');
+    text.innerHTML = html;
+  }
+  window.__twinFail = fail;
+  if (location.protocol === 'file:') {
+    window.__twinStop = true;
+    fail('This page has to be served, not opened as a file.<br>Double-click <b>start.cmd</b> in the <b>upes-twin</b> folder instead.');
+    return;
+  }
+  var gl = null;
+  try {
+    var c = document.createElement('canvas');
+    gl = c.getContext('webgl2') || c.getContext('webgl');
+    var lose = gl && gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+  } catch (e) { gl = null; }
+  if (!gl) {
+    window.__twinStop = true;
+    fail('3D graphics are switched off in this browser.<br>Turn on hardware acceleration (chrome://settings/system), then reload.');
+    return;
+  }
+  setTimeout(function () {
+    if (loader.classList.contains('error') || document.body.dataset.ready) return;
+    text.textContent = 'Still loading… check that the Bidholi Twin start window is still open, then reload.';
+  }, 45000);
+})();
+</script>
+<script type="module" src="js/main.js" onerror="window.__twinFail &amp;&amp; __twinFail('Couldn&rsquo;t load the app code.<br>Is the Bidholi Twin start window still open? Reload once it is.')"></script>
+</body>
+</html>
