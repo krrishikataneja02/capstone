@@ -339,7 +339,8 @@
         50.6,
         -37.2
       ],
-      "model": "mig23"
+      "model": "mig23",
+      "heading": 180
     }
   ],
   "paths": {

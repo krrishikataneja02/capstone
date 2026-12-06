@@ -11,6 +11,28 @@ export class HeightGrid {
     const dm = new Int16Array(bin.buffer, bin.byteOffset, g.w * g.h);
     this.v = Float32Array.from(dm, x => x / 10);
   }
+  /** Separable box blur (radius r cells, `passes` times): the free 30 m elevation data carries metre-scale
+   * noise that shows as lumps under the campus; the hills keep their shape. */
+  smooth(r = 2, passes = 2) {
+    const { w, h } = this;
+    let a = this.v, b = new Float32Array(a.length);
+    for (let p = 0; p < passes; p++) {
+      for (const horiz of [true, false]) {
+        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+          let s = 0, n = 0;
+          for (let k = -r; k <= r; k++) {
+            const x = horiz ? i + k : i, y = horiz ? j : j + k;
+            if (x < 0 || y < 0 || x >= w || y >= h) continue;
+            s += a[y * w + x]; n++;
+          }
+          b[j * w + i] = s / n;
+        }
+        [a, b] = [b, a];
+      }
+    }
+    this.v = a;
+    return this;
+  }
   get e1() { return this.e0 + (this.w - 1) * this.cell; }
   get n1() { return this.n0 + (this.h - 1) * this.cell; }
   contains(e, n) { return e >= this.e0 && e <= this.e1 && n >= this.n0 && n <= this.n1; }

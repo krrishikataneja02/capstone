@@ -162,6 +162,7 @@
       "name": "MIG-23",
       "kind": "landmark",
       "model": "mig23",
+      "heading": 180,
       "photo": "IMG_5122.jpg",
       "ahead_m": 20,
       "why": "unlabelled IMG_5122 shows the jet beside a block"

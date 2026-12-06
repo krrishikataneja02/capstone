@@ -37,6 +37,7 @@ async function boot() {
   loaderText.textContent = 'Loading map, terrain and footprints…';
   const data = await loadAll();
   const terrain = new Terrain(data.terrainDoc);
+  terrain.near.smooth(2, 2);   // flatten the elevation data's lumps before anything samples the ground
   const ground0 = data.geo.meta.groundAtOrigin;
   const yAt = (e, n) => terrain.at(e, n) - ground0;
   const origin = data.geo.meta.origin;
@@ -75,11 +76,7 @@ async function boot() {
         if (!first) return;
         first = false;
         trees.visible = false;   // the imagery shows the real canopy; the drawn trees only hide it
-        if (roads) {             // let the real roads show through the drawn network
-          roads.material.transparent = true;
-          roads.material.opacity = 0.4;
-          roads.material.depthWrite = false;
-        }
+        if (roads) roads.visible = false;   // the imagery shows the real roads; drawn ribbons read as floating slabs
         const at = document.getElementById('attrib');
         if (at) at.textContent = `${SAT_ATTRIB} · ${at.textContent}`;
       },

@@ -213,7 +213,8 @@ if (clad < 0.5) {
 float slab = vWall * (1.0 - smoothstep(0.0, 0.035, fy)) * step(0.9, hh) * (step(clad, 0.5) + step(1.5, clad) * step(clad, 2.5));
 wall *= 1.0 - 0.18 * slab;
 wall = mix(wall, wall * 0.26, pilo * (1.0 - colm));
-vec3 roof = base * 1.08 + 0.02;
+// flat concrete roof: 2 m cast slabs with a little tone variation
+vec3 roof = (base * 1.02 + 0.02) * (0.93 + 0.1 * fh(floor(vXZ / 2.0) + vBid));
 {
   // the real rooftop from the satellite image (footprints were traced from the same kind of imagery):
   // the sharp campus layer where it covers, else the wider one
@@ -223,7 +224,9 @@ vec3 roof = base * 1.08 + 0.02;
   float in2 = uSatRoofOn2 * step(0.0, min(min(r2.x, r2.y), min(1.0 - r2.x, 1.0 - r2.y)));
   vec3 s1 = texture2D(uSatRoof, clamp(r1, 0.0, 1.0)).rgb, s2 = texture2D(uSatRoof2, clamp(r2, 0.0, 1.0)).rgb;
   vec3 sr = mix(s2, s1, in1);
-  roof = mix(roof, pow(sr, vec3(0.92)) * 1.12, max(in1, in2));
+  // imagery is ~0.5 m/px: real from a distance, a smear up close, so fade to the concrete roof as the camera nears
+  float farAway = smoothstep(160.0, 420.0, length(vViewPosition));
+  roof = mix(roof, pow(sr, vec3(0.92)) * 1.12, max(in1, in2) * farAway);
 }
 vec3 glass = vec3(0.075, 0.09, 0.105);
 float isMetal = step(4.5, clad) * step(clad, 5.5);
@@ -262,7 +265,7 @@ totalEmissiveRadiance += vec3(0.95, 0.55, 0.12) * isSel * 0.08;
 // open energy alert: pulse in the reserved critical red (#dc3c3d); the panel always names it in text too
 totalEmissiveRadiance += vec3(0.86, 0.235, 0.24) * alertOn * (0.25 + 0.55 * (0.5 + 0.5 * sin(uTime * 4.0)));`);
   };
-  m.customProgramCacheKey = () => 'upes-facade-v7';
+  m.customProgramCacheKey = () => 'upes-facade-v8';
   return m;
 }
 
