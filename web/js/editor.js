@@ -246,6 +246,12 @@ export class Editor {
   // ---------- satellite underlay (live Esri tiles, never stored) ----------
   async toggleSatellite() {
     const btn = this.bar.querySelector('[data-act="sat"]');
+    if (this.ctx.sat) {   // the viewer already drapes imagery: just toggle it
+      const u = this.ctx.sat.uSatOn;
+      u.value = u.value ? 0 : 1;
+      btn.setAttribute('aria-pressed', String(!!u.value));
+      return;
+    }
     if (this.satOn) {
       this.nearMesh.material = this.groundMat;
       this.satOn = false;

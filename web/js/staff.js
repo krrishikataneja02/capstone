@@ -276,7 +276,7 @@ function alertRow(a) {
   return `<div class="st-alert ${open ? 'open' : ''}">
     <div class="st-alert-head"><span class="st-badge ${open ? 'crit' : ''}">${open ? '<span aria-hidden="true">!</span>' : ''}${esc(label)}</span>
       <small>${esc(fmtTime(a.detected_at))}</small></div>
-    <p>${a.observed_value.toFixed(1)} kWh against ~${(a.expected_value ?? 0).toFixed(1)} kWh usual for this hour</p>
+    <p>${a.observed_value.toFixed(1)} kWh against about ${(a.expected_value ?? 0).toFixed(1)} kWh usual for this hour</p>
     ${acts ? `<div class="st-alert-acts">${acts}</div>` : ''}</div>`;
 }
 

@@ -3,7 +3,9 @@
 A digital twin of the UPES Bidholi campus ("Energy Acres", Dehradun). It combines two parts:
 
 - **The 3D twin** (`web/`, `serve.mjs`): a geo-accurate 3D model of the campus built from OpenStreetMap, Overture
-  building footprints and real terrain. It has search, walking directions, live sun and weather, and blocks labelled and
+  building footprints and real terrain. Real satellite imagery is draped on the ground and rooftops (streamed live
+  from Esri World Imagery, with attribution), and the walls use granite and strip-stone textures made from our own
+  campus photos. It has search, walking directions, live sun and weather, and blocks labelled and
   styled from campus photos. It also contains the **role-based dashboard** (`web/dashboard.html`).
 - **The backend** (`backend/`): a FastAPI service for live campus state, energy and occupancy telemetry, Random Forest
   forecasts, anomaly detection (Isolation Forest + z-score), what-if simulation and Hungarian-algorithm classroom
@@ -12,6 +14,9 @@ A digital twin of the UPES Bidholi campus ("Energy Acres", Dehradun). It combine
 > **Unofficial student project, not affiliated with UPES.** All sensor data is simulated until real meters exist.
 
 ## Run it (Windows)
+
+**Quickest:** double-click `start-demo.cmd`. It starts the backend and the 3D twin together and opens the browser.
+`DEMO.md` is a six-minute presentation script. Or start them separately:
 
 1. **Backend:** double-click `backend/start-backend.cmd`.
    - The first run builds a Python environment, a SQLite database and the demo accounts in `%LOCALAPPDATA%\upes-twin\`,

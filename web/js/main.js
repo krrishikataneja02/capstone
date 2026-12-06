@@ -12,6 +12,7 @@ import { fetchWeather, Rain } from './weather.js';
 import { Landmarks } from './landmarks.js';
 import { LiveFeed } from './live.js';
 import { Staff } from './staff.js';
+import { prepareGround, loadSatellite, SAT_ATTRIB } from './satellite.js';
 
 const loader = document.getElementById('loader');
 const loaderText = document.getElementById('loader-text');
@@ -57,6 +58,34 @@ async function boot() {
   const trees = buildTrees(ctx.geo, terrain, ground0, { budget: isMobile ? 3500 : 8000 });
   world.add(trees);
 
+  // real satellite ground (streamed live, never stored); ?sat=0 keeps the drawn ground
+  let satJob = null;
+  if (new URLSearchParams(location.search).get('sat') !== '0') {
+    const bbox = (m) => { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; return [b.min.x, -b.max.z, b.max.x, -b.min.z]; };
+    const U = prepareGround(nearMesh.material);   // near and far share one ground material
+    ctx.sat = U;
+    let first = true;
+    satJob = loadSatellite({
+      U, origin, nearBox: bbox(nearMesh), farBox: bbox(farMesh),
+      onProgress: (n) => { loaderText.textContent = `Laying satellite imagery… ${n} tiles`; },
+      onLayer: (name, layer) => {
+        if (name === 'Lo') return;
+        ctx.satRoof = { ...ctx.satRoof, [name]: layer };
+        applySatRoofs();
+        if (!first) return;
+        first = false;
+        trees.visible = false;   // the imagery shows the real canopy; the drawn trees only hide it
+        if (roads) {             // let the real roads show through the drawn network
+          roads.material.transparent = true;
+          roads.material.opacity = 0.4;
+          roads.material.depthWrite = false;
+        }
+        const at = document.getElementById('attrib');
+        if (at) at.textContent = `${SAT_ATTRIB} · ${at.textContent}`;
+      },
+    });
+  }
+
   const labels = new Labels(app.scene, app.camera, (ref) => ui.go(ref.poly ? `#/b/${ref.key}` : `#/p/${ref.key}`));
   const routeLayer = new RouteLayer(app.scene, yAt);
   const landmarks = new Landmarks(world);
@@ -91,6 +120,19 @@ async function boot() {
     labels.update(true);
   }
 
+  /** Real rooftops from the satellite texture (once it has loaded). */
+  function applySatRoofs() {
+    if (!ctx.satRoof || !ctx.B) return;
+    const U = ctx.B.uniforms;
+    for (const [name, i] of [['Hi', ''], ['Mid', '2']]) {
+      const l = ctx.satRoof[name];
+      if (!l) continue;
+      U[`uSatRoof${i}`].value = l.tex;
+      U[`uSatXf${i}`].value.copy(l.xf);
+      U[`uSatRoofOn${i}`].value = 1;
+    }
+  }
+
   /** (Re)build everything that depends on the overrides. The editor calls this after each edit. */
   let extraPaths = null;
   function rebuild(overrides = ctx.overrides) {
@@ -103,6 +145,7 @@ async function boot() {
     const prevSel = ctx.B?.uniforms;
     ctx.B = buildBuildings(ctx.geo.buildings, terrain, ground0);
     if (prevSel) for (const k of ['uNight', 'uEdit']) ctx.B.uniforms[k].value = prevSel[k].value;
+    applySatRoofs();
     ctx.staff?.reapply();   // keep the staff energy colours after an editor rebuild
     world.add(ctx.B.group);
     const g = combinedGraph(ctx.geo);
@@ -170,6 +213,8 @@ async function boot() {
   const sph = new THREE.Spherical(isMobile ? 900 : 700, 1.3, az);
   app.camera.position.copy(t0).add(new THREE.Vector3().setFromSpherical(sph));
   app.camera.lookAt(t0);
+  // wait for the imagery (at most 15 s) so the first view is the real ground
+  if (satJob) await Promise.race([satJob, new Promise(r => setTimeout(r, 15000))]);
   app.start();
   ui.mode = 'orbit';
   if (location.hash.startsWith('#/edit')) ui.setMode('edit');

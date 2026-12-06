@@ -101,13 +101,19 @@ export function facadeMaterial(uniforms) {
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>
 attribute float aBid; attribute float aH; attribute float aU; attribute float aTop; attribute float aStyle;
-varying float vBid; varying float vH; varying float vU; varying float vTop; varying float vStyle; varying float vWall;`)
+varying float vBid; varying float vH; varying float vU; varying float vTop; varying float vStyle; varying float vWall;
+varying vec2 vXZ;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-vBid = aBid; vH = aH; vU = aU; vTop = aTop; vStyle = aStyle; vWall = 1.0 - step(0.5, abs(normal.y));`);
+vBid = aBid; vH = aH; vU = aU; vTop = aTop; vStyle = aStyle; vWall = 1.0 - step(0.5, abs(normal.y));
+vXZ = position.xz;`);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
 uniform float uSel; uniform float uHover; uniform vec2 uFloorSel; uniform float uNight; uniform float uTime; uniform float uEdit;
 uniform sampler2D uHeat; uniform float uHeatN; uniform float uStaff;
+uniform sampler2D uGranite; uniform sampler2D uStrip;
+uniform sampler2D uSatRoof; uniform vec4 uSatXf; uniform float uSatRoofOn;
+uniform sampler2D uSatRoof2; uniform vec4 uSatXf2; uniform float uSatRoofOn2;
+varying vec2 vXZ;
 vec3 heatRamp(float t) {
   // one-hue sequential blue, light (low energy per m2) -> dark (high): dataviz reference ramp steps 100..700
   vec3 c0 = vec3(0.800, 0.890, 0.992), c1 = vec3(0.318, 0.612, 0.929), c2 = vec3(0.137, 0.439, 0.804), c3 = vec3(0.055, 0.239, 0.494);
@@ -165,16 +171,23 @@ winMask *= 1.0 - pilo;
 acBox *= 1.0 - pilo;
 vec3 base = diffuseColor.rgb;
 vec3 wall;
-if (clad < 0.5 || (clad > 3.5 && clad < 4.5)) {
+if (clad < 0.5) {
+  // speckled granite panels: texture quilted from our Block 6 photo (8.5 m tile), 1.2 x 0.97 m panel grid
+  vec3 tg = texture2D(uGranite, vec2(vU, hh) / 8.5).rgb / vec3(0.2993, 0.2691, 0.2236);
+  vec2 pc = vec2(vU / 1.2, hh / 0.97);
+  float tone = fh(floor(pc) + vBid * 0.37);
+  vec2 jd = abs(fract(pc + 0.5) - 0.5) * vec2(1.2, 0.97);          // metres to the nearest joint
+  vec2 aa = max(fwidth(vec2(vU, hh)), vec2(0.004));
+  float jl = max(1.0 - smoothstep(0.008, 0.008 + aa.x, jd.x), 1.0 - smoothstep(0.008, 0.008 + aa.y, jd.y));
+  wall = base * tg * (0.93 + 0.12 * tone);
+  wall = mix(wall, wall * 1.45 + 0.02, jl * 0.55 * vWall);
+} else if (clad > 3.5 && clad < 4.5) {
   float stone = fh(floor(vec2(vU * 1.6, hh * 2.6)));
   wall = base * (0.9 + 0.14 * stone);
 } else if (clad < 1.5) {
-  // slate: thin stacked courses of random-length stones
-  float course = floor(hh / 0.24);
-  float blk = floor((vU + fh(vec2(course, 7.0)) * 3.0) / (0.55 + 0.6 * fh(vec2(course, 3.0))));
-  float sv = fh(vec2(blk, course));
-  float joint = smoothstep(0.0, 0.12, fract(hh / 0.24));
-  wall = base * (0.7 + 0.42 * sv) * (0.78 + 0.22 * joint);
+  // strip stone (stair towers, Block 6/7 style): texture built from our close-up photo, 1 m tile
+  vec3 ts = texture2D(uStrip, vec2(vU, hh) / 1.0).rgb / vec3(0.341, 0.3419, 0.3248);
+  wall = base * ts;
 } else if (clad > 5.5) {
   // red brick (Block 11) over a grey stone base of BRICK_BASE_FLOORS floors
   if (hh < ${(BRICK_BASE_FLOORS * FLOOR_H).toFixed(2)}) {
@@ -201,6 +214,17 @@ float slab = vWall * (1.0 - smoothstep(0.0, 0.035, fy)) * step(0.9, hh) * (step(
 wall *= 1.0 - 0.18 * slab;
 wall = mix(wall, wall * 0.26, pilo * (1.0 - colm));
 vec3 roof = base * 1.08 + 0.02;
+{
+  // the real rooftop from the satellite image (footprints were traced from the same kind of imagery):
+  // the sharp campus layer where it covers, else the wider one
+  vec2 r1 = vec2(uSatXf.x * vXZ.x + uSatXf.y, uSatXf.z * vXZ.y + uSatXf.w);
+  vec2 r2 = vec2(uSatXf2.x * vXZ.x + uSatXf2.y, uSatXf2.z * vXZ.y + uSatXf2.w);
+  float in1 = uSatRoofOn * step(0.0, min(min(r1.x, r1.y), min(1.0 - r1.x, 1.0 - r1.y)));
+  float in2 = uSatRoofOn2 * step(0.0, min(min(r2.x, r2.y), min(1.0 - r2.x, 1.0 - r2.y)));
+  vec3 s1 = texture2D(uSatRoof, clamp(r1, 0.0, 1.0)).rgb, s2 = texture2D(uSatRoof2, clamp(r2, 0.0, 1.0)).rgb;
+  vec3 sr = mix(s2, s1, in1);
+  roof = mix(roof, pow(sr, vec3(0.92)) * 1.12, max(in1, in2));
+}
 vec3 glass = vec3(0.075, 0.09, 0.105);
 float isMetal = step(4.5, clad) * step(clad, 5.5);
 vec3 surf = isMetal > 0.5 ? wall : mix(roof, wall, vWall);
@@ -238,7 +262,7 @@ totalEmissiveRadiance += vec3(0.95, 0.55, 0.12) * isSel * 0.08;
 // open energy alert: pulse in the reserved critical red (#dc3c3d); the panel always names it in text too
 totalEmissiveRadiance += vec3(0.86, 0.235, 0.24) * alertOn * (0.25 + 0.55 * (0.5 + 0.5 * sin(uTime * 4.0)));`);
   };
-  m.customProgramCacheKey = () => 'upes-facade-v4';
+  m.customProgramCacheKey = () => 'upes-facade-v7';
   return m;
 }
 
@@ -272,6 +296,21 @@ function decalTexture(url) {
     const t = texLoader.load(url);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
+    texCache.set(url, t);
+  }
+  return texCache.get(url);
+}
+
+const BLANK = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
+BLANK.needsUpdate = true;
+
+/** Wall textures made from our own campus photos (blender/make_materials.py); mirrored so tiles never show a seam. */
+function wallTexture(url) {
+  if (!texCache.has(url)) {
+    const t = texLoader.load(url);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+    t.anisotropy = 8;
     texCache.set(url, t);
   }
   return texCache.get(url);
@@ -322,6 +361,10 @@ export function buildBuildings(buildings, terrain, ground0) {
   const uniforms = {
     uSel: { value: -1 }, uHover: { value: -1 }, uFloorSel: { value: new THREE.Vector2(-1, -1) },
     uNight: { value: 0 }, uTime: { value: 0 }, uEdit: { value: 0 },
+    uGranite: { value: wallTexture('textures/granite.jpg') }, uStrip: { value: wallTexture('textures/strip.jpg') },
+    // filled in by main.js once the satellite imagery has loaded
+    uSatRoof: { value: BLANK }, uSatXf: { value: new THREE.Vector4() }, uSatRoofOn: { value: 0 },
+    uSatRoof2: { value: BLANK }, uSatXf2: { value: new THREE.Vector4() }, uSatRoofOn2: { value: 0 },
   };
   const list = [];
   const campusParts = [], contextParts = [], decals = [];

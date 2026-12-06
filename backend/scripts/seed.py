@@ -359,6 +359,8 @@ def seed(db: Session) -> None:
     academic_rooms = [c for c in classroom_objs if c.kind in (ClassroomKind.classroom, ClassroomKind.lab)]
     room_occupied: dict[tuple[int, int, int], bool] = {}  # (room_id, day, hour) -> True
     faculty_busy: dict[tuple[int, int, int], bool] = {}  # (fac_id, day, hour) -> True
+    # students take several courses of their own department, so two courses of one department never share an hour
+    dept_busy: dict[tuple[int, int, int], bool] = {}  # (dept_id, day, hour) -> True
 
     timetable_objs: list[Timetable] = []
     for course in course_objs:
@@ -377,6 +379,8 @@ def seed(db: Session) -> None:
                 end_h = start_h + 1
                 # Check faculty availability
                 if (fac.id, day, start_h) in faculty_busy:
+                    continue
+                if (course.department_id, day, start_h) in dept_busy:
                     continue
                 # Find available room
                 found_room = None
@@ -399,6 +403,7 @@ def seed(db: Session) -> None:
                 timetable_objs.append(t)
                 room_occupied[(found_room.id, day, start_h)] = True
                 faculty_busy[(fac.id, day, start_h)] = True
+                dept_busy[(course.department_id, day, start_h)] = True
                 slots_created += 1
 
     _batch_add(db, timetable_objs)
