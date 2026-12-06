@@ -134,17 +134,21 @@ float fy = fract(hh / ${FH});
 float winMask = 0.0;
 float cellX = 0.0;
 float acBox = 0.0;
+// window opening in metres (the Bidholi blocks: rows of recessed windows with solid piers between them),
+// for the frame, the shadowed reveal, the sill and the weathering streak below
+float wx = 0.0, gx0 = 0.0, gx1 = 0.0, gy0 = 0.0, gy1 = 0.0, bay = 1.0;
 if (win < 0.5) {
-  // ribbon windows with thin mullions
-  float band = smoothstep(0.38, 0.41, fy) * (1.0 - smoothstep(0.76, 0.79, fy));
-  cellX = floor(vU / 1.8);
-  winMask = band * step(0.07, fract(vU / 1.8));
+  // window rows: 2.3 m windows in 3 m bays
+  bay = 3.0; gx0 = 0.12; gx1 = 0.88; gy0 = 0.36; gy1 = 0.80;
 } else if (win < 1.5) {
   // separate windows, some with a split AC unit under the sill
-  cellX = floor(vU / 3.2);
-  float wx = fract(vU / 3.2);
-  winMask = step(0.3, wx) * step(wx, 0.7) * step(0.34, fy) * step(fy, 0.78);
-  acBox = step(0.55, fh(vec2(cellX * 1.7 + vBid, flr * 3.1))) * step(0.36, wx) * step(wx, 0.6) * step(0.17, fy) * step(fy, 0.29);
+  bay = 3.2; gx0 = 0.3; gx1 = 0.7; gy0 = 0.34; gy1 = 0.78;
+}
+if (win < 1.5) {
+  cellX = floor(vU / bay);
+  wx = fract(vU / bay);
+  winMask = step(gx0, wx) * step(wx, gx1) * step(gy0, fy) * step(fy, gy1);
+  if (win > 0.5) acBox = step(0.86, fh(vec2(cellX * 1.7 + vBid, flr * 3.1))) * step(0.36, wx) * step(wx, 0.6) * step(0.17, fy) * step(fy, 0.29);
 } else if (win < 2.5) {
   // curtain wall: glass with a mullion grid
   cellX = floor(vU / 1.5);
@@ -159,6 +163,25 @@ if (win < 0.5) {
 }
 winMask *= vWall * step(hh, vTop - 0.75) * step(0.9, hh);
 acBox *= vWall * step(0.9, hh) * step(hh, vTop - 0.75);
+float frameM = 0.0, revealM = 0.0, sillM = 0.0, streakM = 0.0, glassV = 0.5;
+if (win < 1.5) {
+  float Wm = (gx1 - gx0) * bay, Hm = (gy1 - gy0) * ${FH};
+  float du = (wx - gx0) * bay, dv = (fy - gy0) * ${FH};       // metres inside the opening
+  vec2 aw = max(fwidth(vec2(vU, hh)), vec2(0.002));
+  float fr = 0.07;
+  frameM = max(max(1.0 - smoothstep(fr, fr + aw.x, du), smoothstep(Wm - fr - aw.x, Wm - fr, du)),
+               max(1.0 - smoothstep(fr, fr + aw.y, dv), smoothstep(Hm - fr - aw.y, Hm - fr, dv)));
+  frameM = max(frameM, 1.0 - smoothstep(0.035, 0.035 + aw.x, abs(du - Wm * 0.5)));   // mullion
+  frameM = max(frameM, 1.0 - smoothstep(0.03, 0.03 + aw.y, abs(dv - Hm * 0.7)));     // transom
+  // the opening is set back ~25 cm: the head and one jamb throw a shadow on the glass
+  revealM = max(smoothstep(Hm - 0.22, Hm - 0.12, dv), 1.0 - smoothstep(0.08, 0.16, du));
+  glassV = clamp(dv / Hm, 0.0, 1.0);
+  float inX = step(gx0 - 0.02, wx) * step(wx, gx1 + 0.02);
+  sillM = vWall * inX * step(fy, gy0) * step(gy0 - 0.03, fy) * step(0.9, hh) * step(hh, vTop - 0.75);
+  // rain streaks below each sill, fading down the wall
+  streakM = vWall * step(gx0 + 0.05, wx) * step(wx, gx1 - 0.05) * step(fy, gy0 - 0.03) * smoothstep(0.0, gy0, fy) * step(0.9, hh) * step(hh, vTop - 0.75)
+          * (0.5 + 0.5 * fh(vec2(cellX + vBid * 2.1, flr)));
+}
 if (win > 4.5) {
   // stair tower: two dark full-height slots per face (vU runs 0..face width)
   float sw = ${TOWER.width.toFixed(2)};
@@ -175,14 +198,16 @@ vec3 base = diffuseColor.rgb;
 vec3 wall;
 if (clad < 0.5) {
   // speckled granite panels: texture quilted from our Block 6 photo (8.5 m tile), 1.2 x 0.97 m panel grid
-  vec3 tg = texture2D(uGranite, vec2(vU, hh) / 8.5).rgb / vec3(0.2993, 0.2691, 0.2236);
+  // (speckle softened: from across a quad the granite reads as an even mid-grey, as in the photos)
+  vec3 tg = mix(vec3(1.0), texture2D(uGranite, vec2(vU, hh) / 8.5).rgb / vec3(0.2993, 0.2691, 0.2236), 0.55);
   vec2 pc = vec2(vU / 1.2, hh / 0.97);
   float tone = fh(floor(pc) + vBid * 0.37);
   vec2 jd = abs(fract(pc + 0.5) - 0.5) * vec2(1.2, 0.97);          // metres to the nearest joint
   vec2 aa = max(fwidth(vec2(vU, hh)), vec2(0.004));
   float jl = max(1.0 - smoothstep(0.008, 0.008 + aa.x, jd.x), 1.0 - smoothstep(0.008, 0.008 + aa.y, jd.y));
   wall = base * tg * (0.93 + 0.12 * tone);
-  wall = mix(wall, wall * 1.45 + 0.02, jl * 0.55 * vWall);
+  float nearJ = 1.0 - smoothstep(0.01, 0.04, max(aa.x, aa.y));   // joints only where they are big enough to see
+  wall = mix(wall, wall * 1.3 + 0.01, jl * 0.3 * nearJ * vWall);
 } else if (clad > 3.5 && clad < 4.5) {
   float stone = fh(floor(vec2(vU * 1.6, hh * 2.6)));
   wall = base * (0.9 + 0.14 * stone);
@@ -214,6 +239,15 @@ if (clad < 0.5) {
 // dark slab line at each floor on concrete and plaster
 float slab = vWall * (1.0 - smoothstep(0.0, 0.035, fy)) * step(0.9, hh) * (step(clad, 0.5) + step(1.5, clad) * step(clad, 2.5));
 wall *= 1.0 - 0.18 * slab;
+// the measured colours are sunlit walls as photographed; under this sun they render a touch light
+wall *= mix(1.0, 0.84, step(clad, 2.5));   // concrete, slate, plaster
+wall *= 1.0 - 0.1 * streakM;
+// light precast coping along the roofline, dark stone plinth at the foot of the wall
+float notVillage = 1.0 - step(3.5, clad) * step(clad, 4.5);
+float cope = vWall * notVillage * step(vTop - 0.32, hh) * step(0.9, vTop);
+wall = mix(wall, vec3(0.6, 0.59, 0.56) * (0.92 + 0.08 * fh(vec2(floor(vU / 1.5), vBid))), cope * 0.9);
+float plinth = vWall * notVillage * (1.0 - step(0.6, hh));
+wall = mix(wall, vec3(0.27, 0.26, 0.25) * (0.85 + 0.3 * fh(floor(vec2(vU * 2.2, hh * 4.0)))), plinth);
 wall = mix(wall, wall * 0.26, pilo * (1.0 - colm));
 // flat concrete roof: 2 m cast slabs with a little tone variation
 vec3 roof = (base * 1.02 + 0.02) * (0.93 + 0.1 * fh(floor(vXZ / 2.0) + vBid));
@@ -227,14 +261,19 @@ vec3 roof = (base * 1.02 + 0.02) * (0.93 + 0.1 * fh(floor(vXZ / 2.0) + vBid));
   vec3 s1 = texture2D(uSatRoof, clamp(r1, 0.0, 1.0)).rgb, s2 = texture2D(uSatRoof2, clamp(r2, 0.0, 1.0)).rgb;
   vec3 sr = mix(s2, s1, in1);
   // imagery is ~0.5 m/px: real from a distance, a smear up close, so fade to the concrete roof as the camera nears
-  float farAway = smoothstep(160.0, 420.0, length(vViewPosition));
+  float farAway = smoothstep(90.0, 260.0, length(vViewPosition));
   roof = mix(roof, pow(sr, vec3(0.92)) * 1.12, max(in1, in2) * farAway);
 }
 vec3 glass = vec3(0.075, 0.09, 0.105);
 float isMetal = step(4.5, clad) * step(clad, 5.5);
 vec3 surf = isMetal > 0.5 ? wall : mix(roof, wall, vWall);
-diffuseColor.rgb = mix(surf, glass, winMask);
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.78, 0.79, 0.78), acBox);
+// glass catches more sky towards the top of the pane; dark grey aluminium frames; shadowed reveal
+vec3 pane = glass * (0.8 + 0.6 * glassV) + vec3(0.0, 0.012, 0.03) * glassV;
+pane = mix(pane, vec3(0.2, 0.205, 0.21), frameM);
+pane *= 1.0 - 0.5 * revealM;
+diffuseColor.rgb = mix(surf, pane, winMask);
+diffuseColor.rgb = mix(diffuseColor.rgb, surf * 1.18 + 0.02, sillM);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.51, 0.5), acBox);
 float isSel = 1.0 - step(0.5, abs(vBid - uSel));
 float isHover = 1.0 - step(0.5, abs(vBid - uHover));
 float isFloor = (1.0 - step(0.5, abs(vBid - uFloorSel.x))) * step(uFloorSel.y - 0.001, flr) * step(flr, uFloorSel.y + 0.001) * vWall;
@@ -253,21 +292,21 @@ if (uStaff > 0.5) {
   }
 }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-roughnessFactor = mix(roughnessFactor, 0.18, winMask);
+roughnessFactor = mix(roughnessFactor, 0.18, winMask * (1.0 - frameM));
 if (clad > 4.5 && clad < 5.5) roughnessFactor = 0.5;`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-metalnessFactor = mix(metalnessFactor, 0.7, winMask);
+metalnessFactor = mix(metalnessFactor, 0.7, winMask * (1.0 - frameM));
 if (clad > 4.5 && clad < 5.5) metalnessFactor = 0.35;`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 float lit = step(0.42, fh(vec2(flr * 7.13 + vBid * 3.31, cellX)));
-totalEmissiveRadiance += vec3(1.0, 0.74, 0.42) * winMask * lit * uNight * 1.4;
+totalEmissiveRadiance += vec3(1.0, 0.74, 0.42) * winMask * (1.0 - frameM) * lit * uNight * 1.4;
 float pulse = 0.65 + 0.35 * sin(uTime * 3.0);
 totalEmissiveRadiance += vec3(1.0, 0.6, 0.15) * isFloor * (0.55 + 0.45 * winMask) * pulse * 1.6;
 totalEmissiveRadiance += vec3(0.95, 0.55, 0.12) * isSel * 0.08;
 // open energy alert: pulse in the reserved critical red (#dc3c3d); the panel always names it in text too
 totalEmissiveRadiance += vec3(0.86, 0.235, 0.24) * alertOn * (0.25 + 0.55 * (0.5 + 0.5 * sin(uTime * 4.0)));`);
   };
-  m.customProgramCacheKey = () => 'upes-facade-v8';
+  m.customProgramCacheKey = () => 'upes-facade-v10';
   return m;
 }
 

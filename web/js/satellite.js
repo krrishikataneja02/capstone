@@ -55,10 +55,24 @@ export function prepareGround(material) {
   // imagery already holds its own shading, so it is lifted a little before the scene's sun lights it
   vec2 p = vWPos.xz;
   vec3 col = diffuseColor.rgb;${layerNames.map(mix1).join('')}
+  // up close the 0.5 m pixels smear: add ground-scale detail the image can't hold (grass clumps on green,
+  // fine aggregate on grey paving), fading out where the image is sharp enough on its own
+  float near = (1.0 - smoothstep(30.0, 160.0, length(vViewPosition))) * uSatOn;
+  if (near > 0.0) {
+    float n1 = gvn(p * 1.9), n2 = gvn(p * 0.47 + 17.0), n3 = gvn(p * 7.3 + 3.0);
+    float green = smoothstep(0.0, 0.06, (col.g - max(col.r, col.b)) / (col.r + col.g + col.b + 1e-3));
+    vec3 grass = col * (0.78 + 0.3 * n1 + 0.14 * n2) * vec3(0.96, 1.03, 0.94);
+    vec3 pave = col * (0.92 + 0.1 * n3 + 0.06 * n2);
+    col = mix(col, mix(pave, grass, green), near);
+  }
   diffuseColor.rgb = mix(diffuseColor.rgb, col, uSatOn);
 }`);
+    s.fragmentShader = s.fragmentShader.replace('uniform float uSatOn;', `uniform float uSatOn;
+float gvh(vec2 q) { vec3 p3 = fract(vec3(q.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float gvn(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(gvh(i), gvh(i + vec2(1, 0)), f.x), mix(gvh(i + vec2(0, 1)), gvh(i + vec2(1, 1)), f.x), f.y); }`);
   };
-  material.customProgramCacheKey = () => 'sat-ground-v2';
+  material.customProgramCacheKey = () => 'sat-ground-v3';
   material.needsUpdate = true;
   return U;
 }

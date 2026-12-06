@@ -14,6 +14,7 @@ import { LiveFeed } from './live.js';
 import { Staff } from './staff.js';
 import { prepareGround, loadSatellite, SAT_ATTRIB } from './satellite.js';
 import { loadModels } from './models.js';
+import { buildSatTrees } from './satTrees.js';
 
 const loader = document.getElementById('loader');
 const loaderText = document.getElementById('loader-text');
@@ -74,6 +75,12 @@ async function boot() {
         if (name === 'Lo') return;
         ctx.satRoof = { ...ctx.satRoof, [name]: layer };
         applySatRoofs();
+        // real trees where the sharp campus imagery shows crowns (?sattrees=0 turns them off)
+        if (name === 'Hi' && new URLSearchParams(location.search).get('sattrees') !== '0') {
+          const t0 = performance.now();
+          const st = buildSatTrees(layer, ctx.geo, yAt, { max: isMobile ? 3000 : 9000 });
+          if (st) { world.add(st); ctx.satTrees = st; console.info(`satellite trees: ${st.userData.count} in ${Math.round(performance.now() - t0)} ms`); }
+        }
         if (!first) return;
         first = false;
         trees.visible = false;   // the imagery shows the real canopy; the drawn trees only hide it

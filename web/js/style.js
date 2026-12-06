@@ -18,7 +18,7 @@ export const DEFAULT_STYLE = { cladding: 'concrete', windows: 'ribbon', roof: 'f
 // slate = the granite strips on stair towers (Blocks 3, 6, 7), concrete = speckled granite panels / rough concrete
 // (Block 6 wall, Block 9), brick = Block 11 upper floors.
 export const COLORS = {
-  slate: 0x8b8682, concrete: 0x918d87, brick: 0x9c5248, plaster: 0xd8cdb8, glass: 0x56636d, roof: 0x7d7f80, tower: 0x857f79,
+  slate: 0x8b8682, concrete: 0x918d87, brick: 0x94645b, plaster: 0xd8cdb8, glass: 0x56636d, roof: 0x7d7f80, tower: 0x857f79,
 };
 export const BRICK_BASE_FLOORS = 2;   // Block 11: grey stone on the bottom two floors, brick above
 export const TOWER = { width: 5.5, depth: 3.2, extra: 2.6 };   // m; extra = height above the main roof

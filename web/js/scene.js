@@ -54,6 +54,21 @@ export function createScene(container, { origin, yAt }) {
   const sky = new Sky();
   sky.scale.setScalar(400000);
   scene.add(sky);
+  // The Preetham model goes near-white a few degrees above the horizon once tone-mapped; the campus photos show
+  // a deep, saturated blue from ~10 degrees up. Deepen and saturate the visible sky with height (daytime only:
+  // the boost fades out as the sun sets, so golden hour and night keep the model's own colours).
+  sky.material.fragmentShader = sky.material.fragmentShader.replace('gl_FragColor = vec4( retColor, 1.0 );', `
+      {
+        float elev = clamp(normalize(vWorldPosition - cameraPosition).y, 0.0, 1.0);
+        float k = smoothstep(0.0, 0.35, elev) * smoothstep(0.08, 0.35, vSunDirection.y);
+        float lum = dot(retColor, vec3(0.2126, 0.7152, 0.0722));
+        // ACES flattens bright highlights to white, so the sky is darkened before tone mapping as well as saturated
+        float kk = smoothstep(0.0, 0.18, elev) * smoothstep(0.08, 0.35, vSunDirection.y);
+        vec3 sat = mix(vec3(lum), retColor, 1.0 + 1.3 * kk);
+        retColor = max(sat * (1.0 - 0.62 * kk), 0.0) * vec3(0.92, 0.97, 1.05);
+      }
+      gl_FragColor = vec4( retColor, 1.0 );`);
+  sky.material.needsUpdate = true;
   const su = sky.material.uniforms;
   su.turbidity.value = 5.5;
   su.rayleigh.value = 1.4;
@@ -102,8 +117,10 @@ export function createScene(container, { origin, yAt }) {
     const dim = 1 - 0.55 * wx.cloud - 0.25 * wx.rain - 0.2 * wx.storm;
 
     su.sunPosition.value.copy(state.sunDir);
-    su.turbidity.value = 4 + 8 * wx.cloud + 6 * wx.fog;
-    su.rayleigh.value = 1.2 + 1.6 * golden * day + 0.8 * (1 - day);
+    // clear winter air over the Doon valley: the campus photos show a deep blue sky, not a hazy one
+    su.turbidity.value = 2.0 + 9 * wx.cloud + 7 * wx.fog;
+    su.rayleigh.value = 2.4 + 1.2 * golden * day + 0.6 * (1 - day) - 1.2 * wx.cloud;
+    su.mieCoefficient.value = 0.0025 + 0.004 * wx.cloud;
 
     sunColor.setHSL(0.09 + 0.03 * (1 - golden), 0.55 * golden + 0.15, 0.62 + 0.3 * (1 - golden));
     sun.color.copy(sunColor);
